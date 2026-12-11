@@ -420,7 +420,7 @@
         <div onclick="closeAdminAuth()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-xs"></div>
         <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-rosebrand-100 z-10 fade-in">
             <h3 class="text-lg font-extrabold text-stone-800 mb-1">🔐 دخول لوحة الإدارة</h3>
-            <p class="text-xs text-stone-500 mb-4">أدخلي رمز المرور الخاص بصاحبة المتجر (الافتراضي: 1234)</p>
+            <p class="text-xs text-stone-500 mb-4">أدخلي رمز المرور الخاص بصاحبة المتجر للدخول إلى لوحة التحكم</p>
             <input type="password" id="admin-pin-input" onkeypress="if(event.key==='Enter') verifyAdminPin()" placeholder="••••" class="w-full text-center tracking-[0.5em] font-mono text-lg bg-rosebrand-50 border border-rosebrand-200 rounded-xl py-3 mb-4 outline-none focus:border-rosebrand-500">
             <div class="flex gap-2">
                 <button onclick="verifyAdminPin()" class="flex-1 bg-rosebrand-600 hover:bg-rosebrand-700 text-white font-bold py-2.5 rounded-xl text-sm transition">دخول</button>
@@ -487,7 +487,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-stone-600 mb-1">الألوان المتوفرة (افصلي بفاصلة ،) *</label>
-                            <input type="text" id="prod-colors" placeholder="أزرق ملكي، جملي، بني داكن" class="w-full bg-white border border-rosebrand-200 rounded-xl px-3 py-2 text-sm outline-none">
+                            <input type="text" id="prod-colors" oninput="renderAdminColorImagePickers()" placeholder="أزرق ملكي، جملي، بني داكن" class="w-full bg-white border border-rosebrand-200 rounded-xl px-3 py-2 text-sm outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-stone-600 mb-1">المقاسات المتوفرة (افصلي بفاصلة ،) *</label>
@@ -495,12 +495,12 @@
                         </div>
                     </div>
 
-                    <!-- حقل رفع / سحب وإفلات الصورة مع معاينة فورية وضغط تلقائي + خيار الرابط -->
+                    <!-- حقل رفع / سحب وإفلات الصورة الرئيسية مع معاينة فورية وضغط تلقائي + خيار الرابط -->
                     <div class="mt-3 bg-white border border-rosebrand-200 rounded-2xl p-3.5">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                             <label class="text-xs font-extrabold text-stone-700 flex items-center gap-1.5">
                                 <span>🖼️</span>
-                                <span>صورة القطعة (من المعرض، سحب وإفلات، أو رابط)</span>
+                                <span>الصورة الرئيسية / الافتراضية للقطعة (من المعرض، سحب وإفلات، أو رابط)</span>
                             </label>
                             <button type="button" id="clear-prod-image-btn" onclick="clearProductImageSelection()" class="hidden text-[11px] font-bold text-red-600 hover:text-red-700 bg-red-50 px-2.5 py-1 rounded-lg transition">
                                 ✕ إزالة الصورة المختارة
@@ -534,6 +534,22 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- قسم تخصيص صورة مستقلة لكل لون -->
+                    <div id="admin-color-images-section" class="mt-3 bg-white border border-rosebrand-200 rounded-2xl p-3.5 hidden">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <div>
+                                <h5 class="text-xs font-extrabold text-rosebrand-700 flex items-center gap-1.5">
+                                    <span>🎨</span>
+                                    <span>صور مخصصة حسب كل لون (تتبدل تلقائياً عند اختيار الزبونة للون)</span>
+                                </h5>
+                                <p class="text-[11px] text-stone-500">ارفعي صورة لكل لون من المعرض أو بالسحب والإفلات أو بالرابط (اختياري)</p>
+                            </div>
+                        </div>
+                        <div id="admin-color-images-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                            <!-- يتم توليد بطاقة رفع صورة لكل لون هنا ديناميكياً -->
                         </div>
                     </div>
 
@@ -573,16 +589,71 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- نافذة عدسة تفحص التفاصيل والتحريك في كل الاتجاهات (Zoom & Pan Lightbox) -->
+    <!-- ===================================================================== -->
+    <div id="zoom-lightbox-modal" class="fixed inset-0 z-[70] hidden flex-col bg-stone-950/95 backdrop-blur-md text-white select-none">
+        <!-- الشريط العلوي للعدسة -->
+        <div class="px-4 py-3 bg-stone-900/90 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 z-20">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-rosebrand-500/20 border border-rosebrand-400/40 flex items-center justify-center text-lg shrink-0">🔍</span>
+                <div class="truncate">
+                    <h3 id="zoom-product-title" class="text-sm sm:text-base font-extrabold text-white truncate">معاينة تفاصيل القطعة</h3>
+                    <p id="zoom-product-subtitle" class="text-[11px] text-rosebrand-300 font-semibold truncate">انقري للتكبير واسحبي الصورة للتحريك في جميع الاتجاهات</p>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم بالعدسة والتكبير -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="adjustZoom(-0.5)" title="تصغير" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-extrabold text-lg flex items-center justify-center transition">−</button>
+                <span id="zoom-level-badge" class="min-w-[54px] text-center text-xs font-mono font-extrabold bg-white/10 border border-white/15 px-2.5 py-2 rounded-xl">100%</span>
+                <button type="button" onclick="adjustZoom(0.5)" title="تكبير" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white font-extrabold text-lg flex items-center justify-center transition">+</button>
+                <button type="button" onclick="resetZoomView()" class="px-3 py-2 rounded-xl bg-rosebrand-600 hover:bg-rosebrand-500 active:scale-95 text-white text-xs font-bold transition">إعادة ضبط</button>
+                <button type="button" onclick="closeZoomLightbox()" title="إغلاق" class="w-9 h-9 rounded-xl bg-red-500/80 hover:bg-red-600 active:scale-95 text-white font-extrabold text-base flex items-center justify-center transition mr-1">✕</button>
+            </div>
+        </div>
+
+        <!-- منطقة العرض التفاعلية للتكبير والسحب في جميع الاتجاهات -->
+        <div id="zoom-viewport"
+             onmousedown="startZoomPan(event)"
+             onmousemove="moveZoomPan(event)"
+             onmouseup="endZoomPan()"
+             onmouseleave="endZoomPan()"
+             ontouchstart="handleZoomTouchStart(event)"
+             ontouchmove="handleZoomTouchMove(event)"
+             ontouchend="handleZoomTouchEnd()"
+             onwheel="handleZoomWheel(event)"
+             ondblclick="toggleQuickZoom(event)"
+             class="relative flex-1 overflow-hidden flex items-center justify-center cursor-zoom-in touch-none">
+            <div id="zoom-stage" class="transition-transform duration-75 ease-out will-change-transform flex items-center justify-center">
+                <img id="zoom-target-img" src="" alt="تفاصيل القطعة" draggable="false" class="max-h-[72vh] max-w-[92vw] object-contain rounded-2xl shadow-2xl pointer-events-none">
+            </div>
+
+            <!-- تلميح عائم للمستخدم -->
+            <div id="zoom-hint-pill" class="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 bg-stone-900/85 border border-white/15 text-stone-200 text-[11px] font-bold px-3.5 py-1.5 rounded-full shadow-lg whitespace-nowrap">
+                🔎 انقري مرتين أو استخدمي + للتكبير، ثم اسحبي بالماوس أو الإصبع في كل الاتجاهات
+            </div>
+        </div>
+
+        <!-- شريط تبديل الألوان أسفل العدسة لمعاينة كل لون بالتفصيل -->
+        <div id="zoom-colors-bar" class="px-4 py-3 bg-stone-900/95 border-t border-white/10 flex items-center justify-center gap-2 overflow-x-auto no-scrollbar z-20">
+            <!-- يتم توليد أزرار ألوان القطعة هنا -->
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- المنطق البرمجي للمتجر (JavaScript) -->
     <!-- ===================================================================== -->
     <script>
+        // رمز المرور المعتمد للوحة إدارة المتجر
+        const ADMIN_PIN = '2825';
+
         // الأقسام الافتراضية القابلة للتوسع بحرية
         const DEFAULT_CATEGORIES = [
             'معاطف شتوية فرو',
             'ترانش شتوي'
         ];
 
-        // البيانات الافتراضية للمنتجات بناءً على بضاعة أسماء ستايل
+        // البيانات الافتراضية للمنتجات بناءً على بضاعة أسماء ستايل مع صور مخصصة لكل لون
         const DEFAULT_PRODUCTS = [
             {
                 id: 'prod-1',
@@ -595,6 +666,7 @@
                 colorSizeNote: 'الكحلي: 48، 50، 52 | البني: 50، 52',
                 badge: 'كمية محدودة',
                 image: '',
+                colorImages: {},
                 themeColor: '#1e3a5f'
             },
             {
@@ -608,6 +680,7 @@
                 colorSizeNote: 'مقاس مرن ومريح يناسب أغلب القياسات',
                 badge: 'ترند الشتاء 🔥',
                 image: '',
+                colorImages: {},
                 themeColor: '#8c6239'
             }
         ];
@@ -639,6 +712,22 @@
         let currentCategory = 'all';
         // حفظ اختيارات المستخدم لكل بطاقة منتج قبل الإضافة للسلة
         let selectedOptions = {};
+        // حفظ صور الألوان المؤقتة أثناء التعديل أو الإضافة في لوحة الإدارة
+        let adminDraftColorImages = {};
+
+        // حالة عدسة التكبير والتحريك في جميع الاتجاهات
+        let zoomState = {
+            productId: null,
+            activeColor: '',
+            scale: 1,
+            panX: 0,
+            panY: 0,
+            isDragging: false,
+            startX: 0,
+            startY: 0,
+            initialPinchDist: 0,
+            initialScale: 1
+        };
 
         // تهيئة المتجر عند تحميل الصفحة
         window.addEventListener('DOMContentLoaded', () => {
@@ -648,6 +737,12 @@
             } catch (e) {
                 products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
             }
+
+            // ضمان وجود كائن colorImages لكل منتج
+            products = products.map(p => ({
+                ...p,
+                colorImages: p.colorImages && typeof p.colorImages === 'object' ? p.colorImages : {}
+            }));
 
             try {
                 const savedCats = localStorage.getItem('asma_style_categories_v2');
@@ -672,276 +767,308 @@
             updateCartUI();
         });
 
-        function persistCategories() {
-            try {
-                localStorage.setItem('asma_style_categories_v2', JSON.stringify(categories));
-            } catch (e) {}
-        }
-
-        function persistProducts() {
-            try {
-                localStorage.setItem('asma_style_products_v2', JSON.stringify(products));
-            } catch (e) {}
-        }
-
-        // الحصول على كل الأقسام الفريدة المتاحة للعرض (المخزنة + المستخدمة في المنتجات)
-        function getAllUniqueCategories() {
-            const fromProducts = products.map(p => (p.category || '').trim()).filter(Boolean);
-            return Array.from(new Set([...categories, ...fromProducts]));
-        }
-
-        // رسم أزرار تصفية الأقسام في واجهة المتجر تلقائياً
-        function renderCategoryFilters() {
-            const container = document.getElementById('category-filters');
-            if (!container) return;
-
-            const uniqueCats = getAllUniqueCategories();
-            if (currentCategory !== 'all' && !uniqueCats.includes(currentCategory)) {
-                currentCategory = 'all';
+        // إغلاق عدسة التكبير بزر Escape
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('zoom-lightbox-modal').classList.contains('hidden')) {
+                closeZoomLightbox();
             }
+        });
 
-            const allBtnClass = currentCategory === 'all'
-                ? 'cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-rosebrand-500 text-white shadow-sm transition'
-                : 'cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-stone-700 border border-rosebrand-100 hover:bg-rosebrand-50 transition';
-
-            let html = `<button onclick="filterCategory('all')" data-cat="all" class="${allBtnClass}">الكل</button>`;
-
-            uniqueCats.forEach(cat => {
-                const isActive = currentCategory === cat;
-                const btnClass = isActive
-                    ? 'cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-rosebrand-500 text-white shadow-sm transition'
-                    : 'cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-stone-700 border border-rosebrand-100 hover:bg-rosebrand-50 transition';
-                const safeCatAttr = cat.replace(/'/g, "\\'");
-                html += `<button onclick="filterCategory('${safeCatAttr}')" data-cat="${cat}" class="${btnClass}">${cat}</button>`;
-            });
-
-            container.innerHTML = html;
-        }
-
-        // تهيئة اللون والمقاس الافتراضي لكل منتج
-        function initSelectedOptions() {
-            products.forEach(p => {
-                if (!selectedOptions[p.id]) {
-                    selectedOptions[p.id] = {
-                        color: p.colors[0] || '',
-                        size: p.sizes[0] || ''
-                    };
-                }
-            });
-        }
-
-        // عرض إشعار لطيف أعلى الشاشة
-        function showToast(message, icon = '✨') {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = message;
-            document.getElementById('toast-icon').textContent = icon;
-            toast.classList.remove('hidden');
-            toast.classList.add('flex');
-            clearTimeout(window.toastTimer);
-            window.toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('flex');
-            }, 3000);
-        }
-
-        // نسخ رقم التحويل الخاص ببنك فلسطين
-        function copyTransferNumber() {
-            const number = '0595850087';
-            const tempInput = document.createElement('input');
-            tempInput.value = number;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            tempInput.setSelectionRange(0, 99999);
-            try {
-                document.execCommand('copy');
-                showToast('تم نسخ رقم التحويل (0595850087) بنجاح', '📋');
-            } catch (err) {
-                showToast('رقم التحويل: 0595850087', '🏦');
-            }
-            document.body.removeChild(tempInput);
-        }
-
-        // فلترة حسب القسم
-        function filterCategory(cat) {
-            currentCategory = cat;
-            renderCategoryFilters();
-            renderProducts();
-        }
-
-        function resetFilters() {
-            document.getElementById('search-input').value = '';
-            filterCategory('all');
-        }
-
-        // توليد صورة توضيحية أنيقة للمنتج في حال عدم وضع رابط صورة خارجي
-        function getProductVisualHTML(product, activeColor) {
+        // توليد صورة SVG عالية الدقة كـ Data URL لأي لون في حال عدم رفع صورة حقيقية بعد (لضمان عمل العدسة والتبديل دائماً)
+        function buildGarmentDataURI(product, activeColor) {
             const swatchHex = COLOR_SWATCHES[activeColor] || product.themeColor || '#c85a72';
-            if (product.image && product.image.trim() !== '') {
-                return `
-                    <img src="${product.image}" alt="${product.name}" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/600x700/fae8eb/b3435c?text=ASMA+STYLE';" 
-                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                `;
-            }
+            const furColor = (activeColor && activeColor.includes('رمادي')) ? '#b8bcc2'
+                           : (activeColor && activeColor.includes('زيتوني') && activeColor.includes('فرو')) ? '#687354'
+                           : '#f7efe5';
+            const safeTitle = (product.name || 'ASMA STYLE').replace(/[<>&'"]/g, '');
+            const safeColor = (activeColor || '').replace(/[<>&'"]/g, '');
 
-            // رسم توضيحي أنيق لمعطف/ترانش على خلفية بوتيك وردية دافئة يتغير لونه حسب اللون المختار
-            return `
-                <div class="w-full h-full bg-gradient-to-b from-rosebrand-100/70 via-rosebrand-50 to-stone-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
-                    <div class="absolute top-3 left-3 opacity-20 font-serif text-xs tracking-widest text-rosebrand-700">ASMA STYLE</div>
-                    <!-- أيقونة معطف أنيقة يتغير لونها حسب اللون المختار -->
-                    <svg class="w-36 h-44 drop-shadow-md transition-colors duration-300" viewBox="0 0 160 200" fill="none">
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+                    <defs>
+                        <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fae8eb"/>
+                            <stop offset="55%" stop-color="#fdf6f8"/>
+                            <stop offset="100%" stop-color="#f3ecee"/>
+                        </linearGradient>
+                        <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse">
+                            <path d="M0 4H8M4 0V8" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+                        </pattern>
+                    </defs>
+                    <rect width="800" height="1000" fill="url(#bg)"/>
+                    <text x="400" y="95" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold" letter-spacing="6" fill="#c85a72" opacity="0.45">ASMA STYLE • BOUTIQUE</text>
+                    <g transform="translate(80, 120)">
                         <!-- جسم المعطف -->
-                        <path d="M52 28L30 48L16 125L32 130L42 75L36 182H76V45H84V182H124L118 75L128 130L144 125L130 48L108 28L92 38H68L52 28Z" fill="${swatchHex}" />
-                        <!-- بطانة الفرو الداخلية الكريمية -->
-                        <path d="M68 38L76 45V182H84V45L92 38L84 26H76L68 38Z" fill="#f7efe5" />
-                        <!-- ياقة المعطف -->
-                        <path d="M52 28L68 38L62 56L48 42L52 28Z" fill="#f7efe5" opacity="0.9"/>
-                        <path d="M108 28L92 38L98 56L112 42L108 28Z" fill="#f7efe5" opacity="0.9"/>
-                        <!-- حزام / تفاصيل -->
-                        <rect x="40" y="92" width="36" height="6" rx="2" fill="#000000" fill-opacity="0.18"/>
-                        <rect x="84" y="92" width="36" height="6" rx="2" fill="#000000" fill-opacity="0.18"/>
-                    </svg>
-                    <div class="mt-2 inline-flex items-center gap-1.5 bg-white/90 backdrop-blur-xs px-3 py-1 rounded-full border border-rosebrand-200 shadow-xs">
-                        <span class="w-3 h-3 rounded-full border border-stone-300" style="background-color: ${swatchHex}"></span>
-                        <span class="text-xs font-bold text-stone-700">${activeColor}</span>
+                        <path d="M208 80 L110 175 L52 540 L125 562 L168 310 L142 760 L306 760 L306 165 L334 165 L334 760 L498 760 L472 310 L515 562 L588 540 L530 175 L432 80 L368 125 L272 125 Z" fill="${swatchHex}"/>
+                        <path d="M208 80 L110 175 L52 540 L125 562 L168 310 L142 760 L306 760 L306 165 L334 165 L334 760 L498 760 L472 310 L515 562 L588 540 L530 175 L432 80 L368 125 L272 125 Z" fill="url(#weave)"/>
+                        <!-- بطانة الفرو الداخلية -->
+                        <path d="M272 125 L306 165 L306 760 L334 760 L334 165 L368 125 L334 72 L306 72 Z" fill="${furColor}"/>
+                        <!-- الياقة -->
+                        <path d="M208 80 L272 125 L246 210 L186 148 Z" fill="${furColor}" opacity="0.95"/>
+                        <path d="M432 80 L368 125 L394 210 L454 148 Z" fill="${furColor}" opacity="0.95"/>
+                        <!-- تفاصيل الجيوب والحزام -->
+                        <rect x="165" y="385" width="125" height="24" rx="8" fill="#000000" fill-opacity="0.16"/>
+                        <rect x="350" y="385" width="125" height="24" rx="8" fill="#000000" fill-opacity="0.16"/>
+                        <path d="M175 470 H265 V565 Q220 582 175 565 Z" fill="#000000" fill-opacity="0.1"/>
+                        <path d="M375 470 H465 V565 Q420 582 375 565 Z" fill="#000000" fill-opacity="0.1"/>
+                        <!-- أساور الأكمام بالفرو -->
+                        <path d="M55 515 L128 536 L122 566 L49 545 Z" fill="${furColor}"/>
+                        <path d="M585 515 L512 536 L518 566 L591 545 Z" fill="${furColor}"/>
+                    </g>
+                    <rect x="190" y="905" width="420" height="54" rx="27" fill="#ffffff" stroke="#eca8b5" stroke-width="2"/>
+                    <circle cx="232" cy="932" r="12" fill="${swatchHex}"/>
+                    <text x="415" y="939" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#44403c">${safeColor || safeTitle}</text>
+                </svg>
+            `.trim();
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // جلب رابط الصورة المناسب للون المحدد مع الرجوع للصورة الرئيسية أو الرسم التوضيحي
+        function resolveProductImageForColor(product, activeColor) {
+            if (product.colorImages && activeColor && product.colorImages[activeColor] && product.colorImages[activeColor].trim() !== '') {
+                return product.colorImages[activeColor].trim();
+            }
+            if (product.image && product.image.trim() !== '') {
+                return product.image.trim();
+            }
+            return buildGarmentDataURI(product, activeColor);
+        }
+
+        // توليد صورة بطاقة المنتج مع زر العدسة والضغط للمعاينة
+        function getProductVisualHTML(product, activeColor) {
+            const imgSrc = resolveProductImageForColor(product, activeColor);
+            const hasDedicatedColorImg = Boolean(product.colorImages && activeColor && product.colorImages[activeColor]);
+            const safeColorAttr = (activeColor || '').replace(/'/g, "\\'");
+
+            return `
+                <div onclick="openZoomLightbox('${product.id}', '${safeColorAttr}')" title="اضغطي لفتح عدسة التفاصيل والتكبير" class="relative w-full h-full cursor-zoom-in group/img">
+                    <img src="${imgSrc}" alt="${product.name} - ${activeColor}"
+                         onerror="this.onerror=null; this.src='${buildGarmentDataURI(product, activeColor)}';"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+                    <!-- شارة اللون المختار أسفل يمين الصورة -->
+                    <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-xs border border-rosebrand-200 text-stone-800 text-[11px] font-extrabold px-2.5 py-1 rounded-xl shadow-xs flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full border border-stone-300 shrink-0" style="background-color: ${COLOR_SWATCHES[activeColor] || '#c85a72'}"></span>
+                        <span>${activeColor}</span>
+                        ${hasDedicatedColorImg ? '<span class="text-[9px] text-rosebrand-600">• صورة اللون</span>' : ''}
                     </div>
+
+                    <!-- زر عدسة التفاصيل -->
+                    <button type="button" onclick="event.stopPropagation(); openZoomLightbox('${product.id}', '${safeColorAttr}')"
+                            class="absolute top-3 left-3 bg-stone-900/80 hover:bg-rosebrand-600 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl shadow-sm backdrop-blur-xs flex items-center gap-1 transition">
+                        <span>🔍</span>
+                        <span>عدسة التفاصيل</span>
+                    </button>
                 </div>
             `;
         }
 
-        // عرض بطاقات المنتجات في الشبكة
-        function renderProducts() {
-            const grid = document.getElementById('products-grid');
-            const emptyBox = document.getElementById('empty-search');
-            const query = document.getElementById('search-input').value.trim().toLowerCase();
+        // =====================================================================
+        // منطق عدسة التكبير والتحريك في جميع الاتجاهات (Zoom & Pan Lightbox)
+        // =====================================================================
+        function openZoomLightbox(productId, colorName = '') {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
 
-            const filtered = products.filter(p => {
-                const matchCat = currentCategory === 'all' || p.category === currentCategory;
-                const matchText = !query || 
-                    p.name.toLowerCase().includes(query) || 
-                    (p.category && p.category.toLowerCase().includes(query)) ||
-                    p.desc.toLowerCase().includes(query) ||
-                    p.colors.some(c => c.toLowerCase().includes(query));
-                return matchCat && matchText;
-            });
+            const chosenColor = colorName || (selectedOptions[productId] && selectedOptions[productId].color) || product.colors[0] || '';
+            zoomState.productId = productId;
+            zoomState.activeColor = chosenColor;
 
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyBox.classList.remove('hidden');
-                return;
-            }
+            document.getElementById('zoom-product-title').textContent = product.name;
+            document.getElementById('zoom-product-subtitle').textContent = `اللون المعروض: ${chosenColor} • اسحبي للتحريك في جميع الاتجاهات`;
 
-            emptyBox.classList.add('hidden');
-            grid.innerHTML = filtered.map(product => {
-                const currentOpt = selectedOptions[product.id] || { color: product.colors[0], size: product.sizes[0] };
+            const targetImg = document.getElementById('zoom-target-img');
+            targetImg.src = resolveProductImageForColor(product, chosenColor);
+            targetImg.onerror = function() {
+                this.onerror = null;
+                this.src = buildGarmentDataURI(product, chosenColor);
+            };
 
-                // أزرار اختيار اللون
-                const colorsHTML = product.colors.map(color => {
-                    const isSelected = currentOpt.color === color;
-                    const hex = COLOR_SWATCHES[color] || '#c85a72';
-                    return `
-                        <button type="button" onclick="selectProductOption('${product.id}', 'color', '${color}')"
-                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition ${isSelected ? 'bg-rosebrand-600 text-white border-rosebrand-600 shadow-xs' : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-rosebrand-300'}">
-                            <span class="w-2.5 h-2.5 rounded-full border border-white/60 shrink-0" style="background-color: ${hex}"></span>
-                            <span>${color}</span>
-                        </button>
-                    `;
-                }).join('');
-
-                // أزرار اختيار المقاس
-                const sizesHTML = product.sizes.map(size => {
-                    const isSelected = currentOpt.size === size;
-                    return `
-                        <button type="button" onclick="selectProductOption('${product.id}', 'size', '${size}')"
-                            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${isSelected ? 'bg-stone-800 text-white border-stone-800 shadow-xs' : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400'}">
-                            ${size}
-                        </button>
-                    `;
-                }).join('');
-
+            // بناء شريط ألوان القطعة داخل نافذة العدسة للتبديل السريع أثناء الفحص
+            const colorsBar = document.getElementById('zoom-colors-bar');
+            colorsBar.innerHTML = product.colors.map(c => {
+                const isSelected = c === chosenColor;
+                const hex = COLOR_SWATCHES[c] || '#c85a72';
+                const safeC = c.replace(/'/g, "\\'");
+                const hasImg = Boolean(product.colorImages && product.colorImages[c]);
                 return `
-                    <article class="bg-white rounded-3xl border border-rosebrand-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden group">
-                        <!-- صورة / عرض القطعة -->
-                        <div class="relative h-64 bg-rosebrand-50 overflow-hidden">
-                            ${getProductVisualHTML(product, currentOpt.color)}
-                            ${product.badge ? `
-                                <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-xs text-rosebrand-600 border border-rosebrand-200 text-xs font-extrabold px-3 py-1 rounded-full shadow-xs">
-                                    ${product.badge}
-                                </span>
-                            ` : ''}
-                            <div class="absolute bottom-3 left-3 bg-stone-900/85 text-white text-sm font-extrabold px-3.5 py-1.5 rounded-xl shadow-sm">
-                                ${product.price} ₪
-                            </div>
-                        </div>
-
-                        <!-- تفاصيل القطعة -->
-                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-                            <div>
-                                ${product.category ? `
-                                    <span class="inline-block text-[11px] font-bold text-rosebrand-600 bg-rosebrand-50 border border-rosebrand-100 px-2.5 py-0.5 rounded-lg mb-1.5">
-                                        ${product.category}
-                                    </span>
-                                ` : ''}
-                                <h3 class="text-lg font-extrabold text-stone-800 leading-snug mb-1.5">${product.name}</h3>
-                                <p class="text-xs text-stone-500 leading-relaxed">${product.desc}</p>
-                                ${product.colorSizeNote ? `
-                                    <p class="mt-2 text-[11px] font-semibold text-rosebrand-700 bg-rosebrand-50 border border-rosebrand-100 px-2.5 py-1 rounded-lg">
-                                        📌 ${product.colorSizeNote}
-                                    </p>
-                                ` : ''}
-                            </div>
-
-                            <div class="space-y-3 pt-2 border-t border-rosebrand-50">
-                                <!-- اختيار اللون -->
-                                <div>
-                                    <span class="block text-xs font-bold text-stone-600 mb-1.5">اختاري اللون:</span>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        ${colorsHTML}
-                                    </div>
-                                </div>
-
-                                <!-- اختيار المقاس -->
-                                <div>
-                                    <span class="block text-xs font-bold text-stone-600 mb-1.5">اختاري المقاس:</span>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        ${sizesHTML}
-                                    </div>
-                                </div>
-
-                                <!-- زر الإضافة للسلة -->
-                                <button type="button" onclick="addToCart('${product.id}')" 
-                                    class="w-full mt-2 bg-rosebrand-500 hover:bg-rosebrand-600 active:scale-[0.98] text-white font-extrabold py-3 px-4 rounded-2xl shadow-sm shadow-rosebrand-500/20 flex items-center justify-center gap-2 text-sm transition">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                                    <span>أضيفي إلى السلة</span>
-                                </button>
-                            </div>
-                        </div>
-                    </article>
+                    <button type="button" onclick="switchZoomLightboxColor('${safeC}')"
+                        class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${isSelected ? 'bg-rosebrand-600 text-white border-rosebrand-400 shadow-md' : 'bg-white/10 text-stone-200 border-white/15 hover:bg-white/20'}">
+                        <span class="w-3 h-3 rounded-full border border-white/70" style="background-color: ${hex}"></span>
+                        <span>${c}</span>
+                        ${hasImg ? '<span class="text-[10px] opacity-80">📷</span>' : ''}
+                    </button>
                 `;
             }).join('');
+
+            resetZoomView();
+            const modal = document.getElementById('zoom-lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
         }
 
-        // تحديث اختيار اللون أو المقاس في البطاقة
-        function selectProductOption(productId, type, value) {
-            if (!selectedOptions[productId]) {
-                selectedOptions[productId] = {};
+        function switchZoomLightboxColor(colorName) {
+            if (!zoomState.productId) return;
+            // مزامنة اللون مع بطاقة المنتج في الصفحة أيضاً
+            selectProductOption(zoomState.productId, 'color', colorName);
+            openZoomLightbox(zoomState.productId, colorName);
+        }
+
+        function closeZoomLightbox() {
+            const modal = document.getElementById('zoom-lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            zoomState.isDragging = false;
+            document.body.style.overflow = '';
+        }
+
+        function openAdminAuth() {
+            document.getElementById('admin-pin-input').value = '';
+            const modal = document.getElementById('admin-auth-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        }
+
+        function closeAdminAuth() {
+            const modal = document.getElementById('admin-auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function verifyAdminPin() {
+            const enteredPin = document.getElementById('admin-pin-input').value.trim();
+            if (enteredPin === ADMIN_PIN) {
+                closeAdminAuth();
+                openAdminPanel();
+            } else {
+                showToast('رمز الدخول غير صحيح، حاولي مرة أخرى', '❌');
+                document.getElementById('admin-pin-input').value = '';
+                document.getElementById('admin-pin-input').focus();
             }
-            selectedOptions[productId][type] = value;
-            renderProducts();
         }
 
-        // إضافة منتج إلى السلة
+        function adjustZoom(delta) {
+            zoomState.scale = Math.min(3.5, Math.max(1, Number((zoomState.scale + delta).toFixed(2))));
+            if (zoomState.scale === 1) {
+                zoomState.panX = 0;
+                zoomState.panY = 0;
+            }
+            applyZoomTransform();
+        }
+
+        function resetZoomView() {
+            zoomState.scale = 1;
+            zoomState.panX = 0;
+            zoomState.panY = 0;
+            zoomState.isDragging = false;
+            applyZoomTransform();
+        }
+
+        function toggleQuickZoom(event) {
+            if (zoomState.scale > 1) {
+                resetZoomView();
+            } else {
+                const viewport = document.getElementById('zoom-viewport');
+                const rect = viewport.getBoundingClientRect();
+                const offsetX = (rect.left + rect.width / 2) - event.clientX;
+                const offsetY = (rect.top + rect.height / 2) - event.clientY;
+                zoomState.scale = 2.4;
+                zoomState.panX = offsetX * 0.85;
+                zoomState.panY = offsetY * 0.85;
+                applyZoomTransform();
+            }
+        }
+
+        function handleZoomWheel(event) {
+            event.preventDefault();
+            const delta = event.deltaY < 0 ? 0.35 : -0.35;
+            adjustZoom(delta);
+        }
+
+        // السحب بالماوس في جميع الاتجاهات
+        function startZoomPan(event) {
+            if (zoomState.scale <= 1) return;
+            event.preventDefault();
+            zoomState.isDragging = true;
+            zoomState.startX = event.clientX - zoomState.panX;
+            zoomState.startY = event.clientY - zoomState.panY;
+            applyZoomTransform();
+        }
+
+        function moveZoomPan(event) {
+            if (!zoomState.isDragging || zoomState.scale <= 1) return;
+            event.preventDefault();
+            zoomState.panX = event.clientX - zoomState.startX;
+            zoomState.panY = event.clientY - zoomState.startY;
+            applyZoomTransform();
+        }
+
+        function endZoomPan() {
+            if (!zoomState.isDragging) return;
+            zoomState.isDragging = false;
+            applyZoomTransform();
+        }
+
+        // السحب والتكبير باللمس على الموبايل في جميع الاتجاهات
+        function getTouchDistance(t1, t2) {
+            const dx = t1.clientX - t2.clientX;
+            const dy = t1.clientY - t2.clientY;
+            return Math.hypot(dx, dy);
+        }
+
+        function handleZoomTouchStart(event) {
+            if (event.touches.length === 2) {
+                zoomState.isDragging = false;
+                zoomState.initialPinchDist = getTouchDistance(event.touches[0], event.touches[1]);
+                zoomState.initialScale = zoomState.scale;
+            } else if (event.touches.length === 1 && zoomState.scale > 1) {
+                zoomState.isDragging = true;
+                zoomState.startX = event.touches[0].clientX - zoomState.panX;
+                zoomState.startY = event.touches[0].clientY - zoomState.panY;
+            }
+        }
+
+        function handleZoomTouchMove(event) {
+            if (event.touches.length === 2 && zoomState.initialPinchDist > 0) {
+                event.preventDefault();
+                const currentDist = getTouchDistance(event.touches[0], event.touches[1]);
+                const ratio = currentDist / zoomState.initialPinchDist;
+                zoomState.scale = Math.min(3.5, Math.max(1, Number((zoomState.initialScale * ratio).toFixed(2))));
+                if (zoomState.scale === 1) {
+                    zoomState.panX = 0;
+                    zoomState.panY = 0;
+                }
+                applyZoomTransform();
+            } else if (event.touches.length === 1 && zoomState.isDragging && zoomState.scale > 1) {
+                event.preventDefault();
+                zoomState.panX = event.touches[0].clientX - zoomState.startX;
+                zoomState.panY = event.touches[0].clientY - zoomState.startY;
+                applyZoomTransform();
+            }
+        }
+
+        function handleZoomTouchEnd() {
+            zoomState.isDragging = false;
+            zoomState.initialPinchDist = 0;
+            applyZoomTransform();
+        }
+
+        // إضافة منتج إلى السلة مع حفظ صورة اللون المختار
         function addToCart(productId) {
             const product = products.find(p => p.id === productId);
             if (!product) return;
 
             const opt = selectedOptions[productId] || { color: product.colors[0], size: product.sizes[0] };
+            const itemImage = resolveProductImageForColor(product, opt.color);
             const existingIndex = cart.findIndex(item => 
                 item.productId === productId && item.color === opt.color && item.size === opt.size
             );
 
             if (existingIndex > -1) {
                 cart[existingIndex].qty += 1;
+                cart[existingIndex].image = itemImage;
             } else {
                 cart.push({
                     productId: product.id,
@@ -949,347 +1076,124 @@
                     price: Number(product.price),
                     color: opt.color,
                     size: opt.size,
+                    image: itemImage,
                     qty: 1
                 });
             }
 
             saveCart();
             updateCartUI();
-            showToast(`تمت إضافة "${product.name}" إلى السلة`, '🛍️');
-        }
-
-        // تعديل الكمية في السلة
-        function updateCartQty(index, delta) {
-            if (!cart[index]) return;
-            cart[index].qty += delta;
-            if (cart[index].qty <= 0) {
-                cart.splice(index, 1);
-            }
-            saveCart();
-            updateCartUI();
-        }
-
-        function saveCart() {
-            try {
-                localStorage.setItem('asma_style_cart_v1', JSON.stringify(cart));
-            } catch (e) {}
-        }
-
-        // الحصول على تفاصيل منطقة ورسوم التوصيل المختارة
-        function getDeliveryDetails() {
-            const areaSelect = document.getElementById('cust-area');
-            const val = areaSelect ? areaSelect.value : '';
-            if (val === 'gaza') {
-                return { selected: true, label: 'داخل غزة', fee: 15 };
-            }
-            if (val === 'middle_khan') {
-                return { selected: true, label: 'الوسطى وخانيونس', fee: 20 };
-            }
-            return { selected: false, label: '', fee: 0 };
-        }
-
-        // تحديث واجهة السلة والعدادات
-        function updateCartUI() {
-            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            const subtotalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-            const delivery = getDeliveryDetails();
-            const grandTotal = subtotalPrice + delivery.fee;
-
-            document.getElementById('cart-badge').textContent = totalQty;
-            document.getElementById('mobile-cart-count').textContent = totalQty;
-            document.getElementById('mobile-cart-total').textContent = `${grandTotal} ₪`;
-
-            const mobileBar = document.getElementById('mobile-cart-bar');
-            if (totalQty > 0) {
-                mobileBar.classList.remove('hidden');
-            } else {
-                mobileBar.classList.add('hidden');
-            }
-
-            const container = document.getElementById('cart-items-container');
-            const checkoutSection = document.getElementById('checkout-section');
-            const cartFooter = document.getElementById('cart-footer');
-
-            if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-10 bg-rosebrand-50/50 rounded-2xl border border-dashed border-rosebrand-200">
-                        <p class="text-3xl mb-2">🛒</p>
-                        <p class="text-sm font-bold text-stone-700">سلة المشتريات فارغة حالياً</p>
-                        <p class="text-xs text-stone-500 mt-1">اختاري قطعتك المفضلة من المتجر وأضيفيها هنا</p>
-                    </div>
-                `;
-                checkoutSection.classList.add('hidden');
-                cartFooter.classList.add('hidden');
-                return;
-            }
-
-            checkoutSection.classList.remove('hidden');
-            cartFooter.classList.remove('hidden');
-            document.getElementById('summary-count').textContent = `${totalQty} قطعة`;
-            document.getElementById('summary-subtotal').textContent = `${subtotalPrice} ₪`;
-
-            const deliveryEl = document.getElementById('summary-delivery');
-            if (delivery.selected) {
-                deliveryEl.textContent = `${delivery.fee} ₪ (${delivery.label})`;
-                deliveryEl.className = 'font-bold text-stone-800';
-            } else {
-                deliveryEl.textContent = 'اختاري منطقة التوصيل';
-                deliveryEl.className = 'font-bold text-rosebrand-600';
-            }
-
-            const grandTotalText = delivery.selected ? `${grandTotal} ₪` : `${subtotalPrice} ₪ + التوصيل`;
-            document.getElementById('summary-total').textContent = grandTotalText;
-            const bopAmountEl = document.getElementById('bop-transfer-amount');
-            if (bopAmountEl) {
-                bopAmountEl.textContent = grandTotalText;
-            }
-
-            container.innerHTML = cart.map((item, idx) => `
-                <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 flex items-center justify-between gap-3">
-                    <div class="flex-1">
-                        <h5 class="text-sm font-extrabold text-stone-800">${item.name}</h5>
-                        <div class="flex flex-wrap gap-1.5 mt-1">
-                            <span class="text-[11px] font-bold bg-rosebrand-100 text-rosebrand-700 px-2 py-0.5 rounded-md">اللون: ${item.color}</span>
-                            <span class="text-[11px] font-bold bg-stone-200 text-stone-700 px-2 py-0.5 rounded-md">المقاس: ${item.size}</span>
-                        </div>
-                        <p class="text-xs font-extrabold text-rosebrand-600 mt-1.5">${item.price * item.qty} ₪ <span class="text-[10px] font-normal text-stone-400">(${item.price} ₪ للقطعة)</span></p>
-                    </div>
-
-                    <div class="flex items-center gap-1.5 bg-white border border-stone-200 rounded-xl p-1">
-                        <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-rosebrand-50 text-rosebrand-600 font-extrabold hover:bg-rosebrand-100 transition">+</button>
-                        <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
-                        <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-stone-100 text-stone-600 font-extrabold hover:bg-stone-200 transition">-</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function openCart() {
-            document.getElementById('cart-modal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeCart() {
-            document.getElementById('cart-modal').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        // إرسال الطلب وإشعار الدفع عبر واتساب (00970595850087)
-        function sendOrderToWhatsApp() {
-            if (cart.length === 0) {
-                showToast('السلة فارغة، أضيفي قطعة أولاً', '⚠️');
-                return;
-            }
-
-            const name = document.getElementById('cust-name').value.trim();
-            const phone = document.getElementById('cust-phone').value.trim();
-            const delivery = getDeliveryDetails();
-            const address = document.getElementById('cust-address').value.trim();
-            const height = document.getElementById('cust-height').value.trim();
-            const weight = document.getElementById('cust-weight').value.trim();
-            const notes = document.getElementById('cust-notes').value.trim();
-
-            if (!delivery.selected) {
-                showToast('يرجى اختيار منطقة التوصيل (داخل غزة 15 ₪ أو الوسطى وخانيونس 20 ₪)', '🚚');
-                document.getElementById('cust-area').focus();
-                return;
-            }
-
-            if (!name || !phone || !address || !height || !weight) {
-                showToast('يرجى إدخال الاسم، الجوال، العنوان، الطول، والوزن لتأكيد المقاس', '⚠️');
-                return;
-            }
-
-            const subtotalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-            const grandTotal = subtotalPrice + delivery.fee;
-
-            let itemsText = cart.map((item, i) => 
-                `${i + 1}. *${item.name}*\n   - اللون: ${item.color} | المقاس: ${item.size}\n   - الكمية: ${item.qty} × ${item.price} ₪ = *${item.qty * item.price} ₪*`
-            ).join('\n\n');
-
-            const message = 
-`🌸 *طلب جديد من متجر أسماء ستايل (ASMA STYLE)* 🌸
-
-🛍️ *تفاصيل الطلب:*
-${itemsText}
-
-💵 *ملخص الحساب:*
-• مجموع القطع: ${subtotalPrice} ₪
-• التوصيل (${delivery.label}): ${delivery.fee} ₪
-• *الإجمالي النهائي شامل التوصيل:* *${grandTotal} ₪*
-
-👤 *بيانات الزبونة وتأكيد المقاس:*
-• الاسم: ${name}
-• الجوال: ${phone}
-• منطقة التوصيل: ${delivery.label}
-• العنوان بالتفصيل: ${address}
-• الطول: ${height} سم | الوزن: ${weight} كغم${notes ? `\n• ملاحظات: ${notes}` : ''}
-
-🏦 *بيانات الدفع (بنك فلسطين):*
-• المستفيد: أسماء منير حسن الحناوي
-• رقم التحويل: 0595850087
-
-📎 *(مرفق صورة إشعار التحويل البنكي لتأكيد الطلب)* ✅`;
-
-            const whatsappNumber = '970595850087';
-            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-            window.open(whatsappURL, '_blank');
+            showToast(`تمت إضافة "${product.name}" (${opt.color}) إلى السلة`, '🛍️');
         }
 
         // =====================================================================
-        // وظائف لوحة الإدارة المدمجة (Admin Panel Functions)
+        // إدارة صور كل لون في لوحة الإدارة (Per-Color Image Management)
         // =====================================================================
-        function openAdminAuth() {
-            document.getElementById('admin-pin-input').value = '';
-            document.getElementById('admin-auth-modal').classList.remove('hidden');
-            document.getElementById('admin-auth-modal').classList.add('flex');
-            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
-        }
+        function renderAdminColorImagePickers() {
+            const colorsRaw = document.getElementById('prod-colors').value.trim();
+            const section = document.getElementById('admin-color-images-section');
+            const grid = document.getElementById('admin-color-images-grid');
 
-        function closeAdminAuth() {
-            document.getElementById('admin-auth-modal').classList.add('hidden');
-            document.getElementById('admin-auth-modal').classList.remove('flex');
-        }
-
-        function verifyAdminPin() {
-            const pin = document.getElementById('admin-pin-input').value.trim();
-            if (pin === '2825') {
-                closeAdminAuth();
-                openAdminPanel();
-            } else {
-                showToast('رمز المرور غير صحيح', '❌');
-            }
-        }
-
-        function openAdminPanel() {
-            populateAdminCategorySelect();
-            renderAdminCategoriesList();
-            renderAdminProductsList();
-            document.getElementById('admin-panel-modal').classList.remove('hidden');
-            document.getElementById('admin-panel-modal').classList.add('flex');
-        }
-
-        function closeAdminPanel() {
-            document.getElementById('admin-panel-modal').classList.add('hidden');
-            document.getElementById('admin-panel-modal').classList.remove('flex');
-        }
-
-        // تعبئة قائمة اختيار القسم في نموذج إضافة/تعديل المنتج + خيار إضافة قسم جديد
-        function populateAdminCategorySelect(selectedCat = '') {
-            const selectEl = document.getElementById('prod-category');
-            const customInput = document.getElementById('prod-custom-category');
-            if (!selectEl) return;
-
-            const uniqueCats = getAllUniqueCategories();
-            let optionsHTML = uniqueCats.map(cat => `<option value="${cat}">${cat}</option>`).join('');
-            optionsHTML += `<option value="__NEW_CATEGORY__">➕ إضافة قسم جديد...</option>`;
-            selectEl.innerHTML = optionsHTML;
-
-            if (selectedCat && uniqueCats.includes(selectedCat)) {
-                selectEl.value = selectedCat;
-                customInput.classList.add('hidden');
-                customInput.value = '';
-            } else if (selectedCat) {
-                selectEl.value = '__NEW_CATEGORY__';
-                customInput.classList.remove('hidden');
-                customInput.value = selectedCat;
-            } else if (uniqueCats.length > 0) {
-                selectEl.value = uniqueCats[0];
-                customInput.classList.add('hidden');
-                customInput.value = '';
-            } else {
-                selectEl.value = '__NEW_CATEGORY__';
-                customInput.classList.remove('hidden');
-                customInput.value = '';
-            }
-        }
-
-        function handleAdminCategorySelectChange() {
-            const selectEl = document.getElementById('prod-category');
-            const customInput = document.getElementById('prod-custom-category');
-            if (selectEl.value === '__NEW_CATEGORY__') {
-                customInput.classList.remove('hidden');
-                customInput.focus();
-            } else {
-                customInput.classList.add('hidden');
-                customInput.value = '';
-            }
-        }
-
-        // عرض وإدارة الأقسام المخصصة داخل لوحة الإدارة
-        function renderAdminCategoriesList() {
-            const listEl = document.getElementById('admin-categories-list');
-            if (!listEl) return;
-
-            const uniqueCats = getAllUniqueCategories();
-            if (uniqueCats.length === 0) {
-                listEl.innerHTML = `<span class="text-xs text-stone-400">لا توجد أقسام مضافة بعد</span>`;
+            const colorList = colorsRaw ? colorsRaw.split(/[،,]/).map(s => s.trim()).filter(Boolean) : [];
+            if (colorList.length === 0) {
+                section.classList.add('hidden');
+                grid.innerHTML = '';
                 return;
             }
 
-            listEl.innerHTML = uniqueCats.map(cat => {
-                const count = products.filter(p => p.category === cat).length;
-                const safeCatAttr = cat.replace(/'/g, "\\'");
+            section.classList.remove('hidden');
+            grid.innerHTML = colorList.map((colorName, idx) => {
+                const imgVal = adminDraftColorImages[colorName] || '';
+                const swatchHex = COLOR_SWATCHES[colorName] || '#c85a72';
+                const safeColorAttr = colorName.replace(/'/g, "\\'");
+                const inputId = `color-file-input-${idx}`;
+
                 return `
-                    <div class="inline-flex items-center gap-1.5 bg-rosebrand-50 border border-rosebrand-200 text-rosebrand-800 text-xs font-bold px-3 py-1.5 rounded-xl">
-                        <span>${cat}</span>
-                        <span class="text-[10px] bg-white text-rosebrand-600 px-1.5 py-0.5 rounded-md border border-rosebrand-100">${count}</span>
-                        <button type="button" onclick="deleteCustomCategory('${safeCatAttr}')" title="حذف القسم" class="mr-1 text-stone-400 hover:text-red-600 font-extrabold transition">✕</button>
+                    <div ondragover="event.preventDefault(); this.classList.add('border-rosebrand-500', 'bg-rosebrand-50');"
+                         ondragleave="event.preventDefault(); this.classList.remove('border-rosebrand-500', 'bg-rosebrand-50');"
+                         ondrop="handleColorImageDrop(event, '${safeColorAttr}')"
+                         class="bg-rosebrand-50/40 border border-rosebrand-200 rounded-xl p-2.5 flex items-center gap-2.5 transition">
+                        <div class="w-12 h-14 rounded-lg bg-white border border-rosebrand-200 overflow-hidden flex items-center justify-center shrink-0">
+                            ${imgVal
+                                ? `<img src="${imgVal}" alt="${colorName}" class="w-full h-full object-cover">`
+                                : `<span class="w-5 h-5 rounded-full border border-stone-300" style="background-color: ${swatchHex}"></span>`
+                            }
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-1 mb-1">
+                                <span class="text-xs font-extrabold text-stone-800 truncate">${colorName}</span>
+                                ${imgVal ? `<button type="button" onclick="clearAdminColorImage('${safeColorAttr}')" class="text-[10px] font-bold text-red-600 hover:underline shrink-0">حذف</button>` : ''}
+                            </div>
+                            <input type="file" id="${inputId}" accept="image/*" onchange="handleColorImageFileChange(event, '${safeColorAttr}')" class="hidden">
+                            <button type="button" onclick="document.getElementById('${inputId}').click()"
+                                class="w-full bg-white hover:bg-rosebrand-100 text-rosebrand-700 border border-rosebrand-200 text-[11px] font-bold py-1 px-2 rounded-lg transition truncate">
+                                ${imgVal ? '🔄 تغيير صورة اللون' : '📸 رفع / سحب صورة اللون'}
+                            </button>
+                        </div>
                     </div>
                 `;
             }).join('');
         }
 
-        function addCustomCategoryFromBar() {
-            const input = document.getElementById('new-category-input');
-            const newCat = input.value.trim();
-            if (!newCat) {
-                showToast('اكتبي اسم القسم الجديد أولاً', '⚠️');
-                return;
-            }
-            if (!categories.includes(newCat)) {
-                categories.push(newCat);
-                persistCategories();
-            }
-            input.value = '';
-            populateAdminCategorySelect(newCat);
-            renderAdminCategoriesList();
-            renderCategoryFilters();
-            showToast(`تمت إضافة قسم "${newCat}" بنجاح`, '🗂️');
+        function clearAdminColorImage(colorName) {
+            delete adminDraftColorImages[colorName];
+            renderAdminColorImagePickers();
         }
 
-        function deleteCustomCategory(catName) {
-            const inUse = products.some(p => p.category === catName);
-            if (inUse) {
-                showToast(`لا يمكن حذف قسم "${catName}" لوجود قطع مرتبطة به حالياً`, '⚠️');
-                return;
+        function handleColorImageFileChange(event, colorName) {
+            const files = event.target && event.target.files;
+            if (files && files.length > 0) {
+                compressAndAssignColorImage(files[0], colorName);
             }
-            categories = categories.filter(c => c !== catName);
-            persistCategories();
-            populateAdminCategorySelect();
-            renderAdminCategoriesList();
-            renderCategoryFilters();
-            showToast(`تم حذف قسم "${catName}"`, '🗑️');
         }
 
-        function renderAdminProductsList() {
-            const list = document.getElementById('admin-products-list');
-            list.innerHTML = products.map(p => `
-                <div class="bg-stone-50 border border-stone-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h5 class="font-extrabold text-sm text-stone-800">${p.name} <span class="text-rosebrand-600">(${p.price} ₪)</span></h5>
-                            ${p.category ? `<span class="text-[10px] font-bold bg-rosebrand-100 text-rosebrand-700 px-2 py-0.5 rounded-md">${p.category}</span>` : ''}
-                        </div>
-                        <p class="text-xs text-stone-500 mt-0.5">الألوان: ${p.colors.join('، ')}</p>
-                        <p class="text-xs text-stone-500">المقاسات: ${p.sizes.join('، ')}</p>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="editProductInAdmin('${p.id}')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs px-3 py-1.5 rounded-xl transition">✏️ تعديل</button>
-                        <button onclick="deleteProductInAdmin('${p.id}')" class="bg-red-100 hover:bg-red-200 text-red-700 font-bold text-xs px-3 py-1.5 rounded-xl transition">🗑️ حذف</button>
-                    </div>
-                </div>
-            `).join('');
+        function handleColorImageDrop(event, colorName) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.currentTarget.classList.remove('border-rosebrand-500', 'bg-rosebrand-50');
+            const files = event.dataTransfer && event.dataTransfer.files;
+            if (files && files.length > 0) {
+                compressAndAssignColorImage(files[0], colorName);
+            }
+        }
+
+        function compressAndAssignColorImage(file, colorName) {
+            if (!file.type || !file.type.startsWith('image/')) {
+                showToast('يرجى اختيار ملف صورة صالح', '⚠️');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    try {
+                        const maxDimension = 800;
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxDimension || height > maxDimension) {
+                            if (width > height) {
+                                height = Math.round((height * maxDimension) / width);
+                                width = maxDimension;
+                            } else {
+                                width = Math.round((width * maxDimension) / height);
+                                height = maxDimension;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        adminDraftColorImages[colorName] = canvas.toDataURL('image/jpeg', 0.78);
+                    } catch (err) {
+                        adminDraftColorImages[colorName] = e.target.result;
+                    }
+                    renderAdminColorImagePickers();
+                    showToast(`تم ربط صورة اللون "${colorName}" بنجاح`, '🎨');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
         }
 
         function editProductInAdmin(id) {
@@ -1304,6 +1208,8 @@ ${itemsText}
             document.getElementById('prod-sizes').value = p.sizes.join('، ');
             document.getElementById('prod-image').value = (p.image && !p.image.startsWith('data:image')) ? p.image : '';
             document.getElementById('prod-desc').value = p.desc || '';
+            adminDraftColorImages = p.colorImages ? { ...p.colorImages } : {};
+            renderAdminColorImagePickers();
             setImagePreview(p.image || '', p.image && p.image.startsWith('data:image') ? 'تم تحميل صورة محفوظة للقطعة' : '');
         }
 
@@ -1318,141 +1224,9 @@ ${itemsText}
             document.getElementById('prod-image').value = '';
             document.getElementById('prod-image-file').value = '';
             document.getElementById('prod-desc').value = '';
+            adminDraftColorImages = {};
+            renderAdminColorImagePickers();
             setImagePreview('', '');
-        }
-
-        // تحديث المعاينة الفورية وحالة الصورة في نموذج الإدارة
-        function setImagePreview(src, statusText = '') {
-            const imgEl = document.getElementById('prod-image-preview');
-            const placeholderEl = document.getElementById('prod-image-placeholder');
-            const clearBtn = document.getElementById('clear-prod-image-btn');
-            const statusEl = document.getElementById('image-upload-status');
-
-            if (src && src.trim() !== '') {
-                imgEl.src = src;
-                imgEl.classList.remove('hidden');
-                placeholderEl.classList.add('hidden');
-                clearBtn.classList.remove('hidden');
-            } else {
-                imgEl.src = '';
-                imgEl.classList.add('hidden');
-                placeholderEl.classList.remove('hidden');
-                clearBtn.classList.add('hidden');
-            }
-
-            if (statusText) {
-                statusEl.textContent = statusText;
-            } else {
-                statusEl.textContent = 'يتم تصغير وضغط الصورة تلقائياً للحفاظ على خفة الموقع وسرعة تحميله';
-            }
-        }
-
-        function clearProductImageSelection() {
-            document.getElementById('prod-image-file').value = '';
-            document.getElementById('prod-image').value = '';
-            setImagePreview('', 'تمت إزالة الصورة المختارة');
-        }
-
-        function handleImageUrlInput() {
-            const urlVal = document.getElementById('prod-image').value.trim();
-            if (urlVal) {
-                document.getElementById('prod-image-file').value = '';
-                setImagePreview(urlVal, 'تم ضبط رابط الصورة الخارجية');
-            } else {
-                setImagePreview('', '');
-            }
-        }
-
-        function handleImageDragOver(event) {
-            event.preventDefault();
-            event.stopPropagation();
-            const dropzone = document.getElementById('image-dropzone');
-            dropzone.classList.add('border-rosebrand-600', 'bg-rosebrand-100/80');
-        }
-
-        function handleImageDragLeave(event) {
-            event.preventDefault();
-            event.stopPropagation();
-            const dropzone = document.getElementById('image-dropzone');
-            dropzone.classList.remove('border-rosebrand-600', 'bg-rosebrand-100/80');
-        }
-
-        function handleImageDrop(event) {
-            event.preventDefault();
-            event.stopPropagation();
-            const dropzone = document.getElementById('image-dropzone');
-            dropzone.classList.remove('border-rosebrand-600', 'bg-rosebrand-100/80');
-
-            const files = event.dataTransfer && event.dataTransfer.files;
-            if (files && files.length > 0) {
-                processSelectedImageFile(files[0]);
-            }
-        }
-
-        function handleImageFileInput(event) {
-            const files = event.target && event.target.files;
-            if (files && files.length > 0) {
-                processSelectedImageFile(files[0]);
-            }
-        }
-
-        // ضغط وتصغير الصورة تلقائياً في المتصفح للحفاظ على خفة حجم الملف
-        function processSelectedImageFile(file) {
-            if (!file.type || !file.type.startsWith('image/')) {
-                showToast('يرجى اختيار ملف صورة صالح (JPG, PNG, WEBP)', '⚠️');
-                return;
-            }
-
-            setImagePreview('', '⏳ جاري ضغط وتجهيز الصورة...');
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    try {
-                        const maxDimension = 800;
-                        let width = img.width;
-                        let height = img.height;
-
-                        if (width > maxDimension || height > maxDimension) {
-                            if (width > height) {
-                                height = Math.round((height * maxDimension) / width);
-                                width = maxDimension;
-                            } else {
-                                width = Math.round((width * maxDimension) / height);
-                                height = maxDimension;
-                            }
-                        }
-
-                        const canvas = document.createElement('canvas');
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
-
-                        // تحويل الصورة إلى JPEG مضغوط بجودة مناسبة لخفة التخزين والتصدير
-                        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
-                        document.getElementById('prod-image').value = '';
-                        const approxKB = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
-                        setImagePreview(compressedDataUrl, `✅ جاهزة ومضغوطة (~${approxKB} KB)`);
-                        showToast('تم تجهيز وضغط صورة القطعة بنجاح', '📸');
-                    } catch (err) {
-                        // في حال تعذر الضغط على Canvas لأي سبب، نستخدم نتيجة القراءة مباشرة
-                        document.getElementById('prod-image').value = '';
-                        setImagePreview(e.target.result, '✅ تم اختيار الصورة');
-                    }
-                };
-                img.onerror = function() {
-                    showToast('تعذر قراءة الصورة المختارة', '❌');
-                    setImagePreview('', '');
-                };
-                img.src = e.target.result;
-            };
-            reader.onerror = function() {
-                showToast('حدث خطأ أثناء تحميل الصورة', '❌');
-                setImagePreview('', '');
-            };
-            reader.readAsDataURL(file);
         }
 
         function saveProductFromAdmin() {
@@ -1484,16 +1258,25 @@ ${itemsText}
             const colors = colorsRaw.split(/[،,]/).map(s => s.trim()).filter(Boolean);
             const sizes = sizesRaw.split(/[،,]/).map(s => s.trim()).filter(Boolean);
 
+            // تصفية صور الألوان لتشمل فقط الألوان الموجودة في هذه القطعة
+            const cleanedColorImages = {};
+            colors.forEach(c => {
+                if (adminDraftColorImages[c]) {
+                    cleanedColorImages[c] = adminDraftColorImages[c];
+                }
+            });
+
             if (editId) {
                 const idx = products.findIndex(p => p.id === editId);
                 if (idx > -1) {
                     products[idx] = {
                         ...products[idx],
                         name, category, price, colors, sizes, image,
+                        colorImages: cleanedColorImages,
                         desc: desc || products[idx].desc
                     };
                 }
-                showToast('تم تحديث بيانات القطعة بنجاح', '✅');
+                showToast('تم تحديث بيانات القطعة وصور الألوان بنجاح', '✅');
             } else {
                 products.unshift({
                     id: 'prod-' + Date.now(),
@@ -1506,6 +1289,7 @@ ${itemsText}
                     colorSizeNote: '',
                     badge: 'جديد ✨',
                     image,
+                    colorImages: cleanedColorImages,
                     themeColor: '#c85a72'
                 });
                 showToast('تمت إضافة القطعة الجديدة للمتجر', '🎉');
@@ -1549,6 +1333,10 @@ ${itemsText}
             let htmlContent = document.documentElement.outerHTML;
             const serializedProducts = JSON.stringify(products, null, 4);
             const serializedCategories = JSON.stringify(getAllUniqueCategories(), null, 4);
+            htmlContent = htmlContent.replace(
+                /const ADMIN_PIN = ['"][^'"]*['"];/,
+                `const ADMIN_PIN = '${ADMIN_PIN}';`
+            );
             htmlContent = htmlContent.replace(
                 /const DEFAULT_CATEGORIES = \[[\s\S]*?\];/,
                 `const DEFAULT_CATEGORIES = ${serializedCategories};`
