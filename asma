@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسماء ستايل | ASMA STYLE - متجر الأزياء النسائية</title>
+    <!-- تحميل خط Tajawal و Cairo للغة العربية و Playfair Display للإنجليزية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS للتصميم المتجاوب والعصري -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        rosebrand: {
+                            50: '#fdf6f7',
+                            100: '#fae8eb',
+                            200: '#f5d0d7',
+                            300: '#eca8b5',
+                            400: '#df788d',
+                            500: '#c85a72',
+                            600: '#b3435c',
+                            700: '#96344b',
+                            800: '#7e2e41',
+                            900: '#6b2a3b',
+                        },
+                        bop: {
+                            red: '#c8102e',
+                            dark: '#8a0b20',
+                            light: '#fff5f6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تخصيص شريط التمرير والانتقالات الناعمة */
+        html {
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdf6f7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #eca8b5;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c85a72;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* إخفاء شريط التمرير الأفقي لأزرار الفلترة مع إبقاء التمرير فعالاً */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-rosebrand-50/60 text-stone-800 font-sans antialiased selection:bg-rosebrand-200 selection:text-rosebrand-900 pb-20 md:pb-10">
+
+    <!-- إشعار منبثق (Toast Notification) بديل لـ alert -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2.5 bg-stone-900 text-white px-5 py-3 rounded-2xl shadow-xl border border-rosebrand-400/30 text-sm font-medium transition-all duration-300">
+        <span id="toast-icon" class="text-rosebrand-300 text-lg">✨</span>
+        <span id="toast-message">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-rosebrand-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <!-- الشعار واسم البراند -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rosebrand-100 to-rosebrand-50 border border-rosebrand-200 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <!-- أيقونة علاقة ملابس وردية أنيقة SVG -->
+                    <svg class="w-7 h-7 text-rosebrand-500" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M32 14C32 10.6863 34.6863 8 38 8C41.3137 8 44 10.6863 44 14C44 16.5 42 18.2 38.5 19.8L32 22.5" />
+                        <path d="M32 22.5L9 34.5C6.5 35.8 7.4 39.5 10.2 39.5H53.8C56.6 39.5 57.5 35.8 55 34.5L32 22.5Z" />
+                        <path d="M26 19.5C27.5 17.5 30 17.5 31.5 19.5" class="text-rosebrand-400" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-rosebrand-600 leading-tight tracking-tight">أسماء ستايل</h1>
+                    <p class="text-[11px] sm:text-xs font-serif tracking-[0.22em] text-rosebrand-400 font-semibold uppercase">ASMA STYLE</p>
+                </div>
+            </a>
+
+            <!-- أزرار التواصل والسلة -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="https://wa.me/970595850087" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3.5 py-2.5 rounded-xl transition">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                    <span>تواصلي معنا</span>
+                </a>
+
+                <button onclick="openCart()" class="relative inline-flex items-center gap-2 bg-rosebrand-500 hover:bg-rosebrand-600 active:scale-95 text-white px-4 py-2.5 rounded-2xl shadow-md shadow-rosebrand-500/20 font-bold text-sm transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span>السلة</span>
+                    <span id="cart-badge" class="bg-white text-rosebrand-600 text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- بانر الترحيب (Hero Banner) -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-rosebrand-100/80 via-rosebrand-50 to-transparent pt-7 pb-6 px-4 border-b border-rosebrand-100/60">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="inline-flex items-center gap-1.5 bg-white text-rosebrand-600 border border-rosebrand-200 px-3.5 py-1 rounded-full text-xs font-bold shadow-sm mb-3">
+                <span>🌸</span>
+                <span>تشكيلة شتاء 2026 الحصرية</span>
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-stone-800 mb-2.5 leading-snug">
+                أناقة تُحكى بالتفاصيل في <span class="text-rosebrand-600">أسماء ستايل</span>
+            </h2>
+            <p class="text-stone-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-5">
+                اختاري إطلالتك الشتوية الدافئة من أرقى المعاطف المبطنة والترانشات الفاخرة. اطلبي مباشرة عبر المتجر وأرسلي إشعار الدفع بضغطة واحدة.
+            </p>
+
+            <!-- شريط المميزات السريعة -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-4 text-xs font-semibold text-stone-700">
+                <div class="bg-white/90 border border-rosebrand-100 px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5">
+                    <span>🧥</span> <span>خامات شتوية دافئة ومختارة</span>
+                </div>
+                <div class="bg-white/90 border border-rosebrand-100 px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5">
+                    <span>🏦</span> <span>دفع سهل عبر بنك فلسطين</span>
+                </div>
+                <div class="bg-white/90 border border-rosebrand-100 px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5">
+                    <span>🚚</span> <span>توصيل سريع ومتابعة عبر واتساب</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- شريط الفلترة والبحث -->
+    <main class="max-w-6xl mx-auto px-4 pt-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <!-- أزرار الأقسام -->
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-rosebrand-500 text-white shadow-sm transition">
+                    جميع القطع
+                </button>
+                <button onclick="filterCategory('coats')" data-cat="coats" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-stone-700 border border-rosebrand-100 hover:bg-rosebrand-50 transition">
+                    معاطف شتوية فرو
+                </button>
+                <button onclick="filterCategory('trench')" data-cat="trench" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-stone-700 border border-rosebrand-100 hover:bg-rosebrand-50 transition">
+                    ترانش شتوي مبطن
+                </button>
+            </div>
+
+            <!-- حقل البحث السريع -->
+            <div class="relative w-full sm:w-64">
+                <input type="text" id="search-input" oninput="renderProducts()" placeholder="ابحثي عن موديل أو لون..." class="w-full bg-white border border-rosebrand-200 focus:border-rosebrand-400 focus:ring-2 focus:ring-rosebrand-100 rounded-xl pl-9 pr-3.5 py-2.5 text-sm outline-none transition">
+                <svg class="w-4 h-4 text-rosebrand-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- شبكة عرض المنتجات -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- يتم توليد بطاقات المنتجات هنا عبر JavaScript -->
+        </div>
+
+        <!-- رسالة في حال عدم وجود نتائج بحث -->
+        <div id="empty-search" class="hidden text-center py-14 bg-white rounded-3xl border border-rosebrand-100 my-4">
+            <p class="text-3xl mb-2">🔍</p>
+            <h3 class="text-lg font-bold text-stone-700">لا توجد قطع مطابقة لبحثك</h3>
+            <p class="text-sm text-stone-500 mt-1">جربي البحث بكلمة أخرى أو تصفحي جميع القطع</p>
+            <button onclick="resetFilters()" class="mt-4 bg-rosebrand-100 text-rosebrand-700 font-bold text-xs px-4 py-2 rounded-xl hover:bg-rosebrand-200 transition">عرض كل المنتجات</button>
+        </div>
+
+        <!-- قسم معلومات الدفع الموثوق (بنك فلسطين) -->
+        <section class="mt-12 bg-white rounded-3xl border border-rosebrand-200/80 p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="flex items-start gap-4">
+                    <!-- شعار بنك فلسطين مرسوم بدقة SVG -->
+                    <div class="shrink-0 w-16 h-16 rounded-2xl bg-bop-light border border-red-200 flex flex-col items-center justify-center p-2 shadow-sm">
+                        <svg class="w-9 h-9 text-bop-red" viewBox="0 0 64 64" fill="currentColor">
+                            <path d="M32 6L12 18V24H52V18L32 6ZM16 28V46H22V28H16ZM29 28V46H35V28H29ZM42 28V46H48V28H42ZM10 50V56H54V50H10Z"/>
+                        </svg>
+                        <span class="text-[9px] font-extrabold text-bop-red mt-0.5 tracking-tight">بنك فلسطين</span>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 bg-red-50 text-bop-red text-xs font-bold px-2.5 py-0.5 rounded-lg mb-1">
+                            <span>الدفع المعتمد عبر بنك فلسطين / PalPay</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-stone-800">بيانات التحويل البنكي المباشر</h3>
+                        <p class="text-sm text-stone-600 mt-0.5">
+                            الاسم: <strong class="text-stone-900">أسماء منير حسن الحناوي</strong>
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 mt-2">
+                            <span class="text-xs text-stone-500">رقم التحويل / المحفظة:</span>
+                            <span dir="ltr" class="font-mono font-extrabold text-base text-bop-red bg-bop-light border border-red-200 px-3 py-1 rounded-xl">0595850087</span>
+                            <button onclick="copyTransferNumber()" class="inline-flex items-center gap-1 bg-stone-800 hover:bg-stone-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition active:scale-95">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                <span>نسخ الرقم</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-auto bg-rosebrand-50 border border-rosebrand-100 rounded-2xl p-4 text-xs text-stone-700 space-y-1.5">
+                    <p class="font-bold text-rosebrand-700 text-sm">خطوات إتمام الطلب:</p>
+                    <p>1️⃣ أضيفي القطع المفضلة إلى السلة وحددي اللون والمقاس.</p>
+                    <p>2️⃣ حوّلي المبلغ إلى حساب <strong>بنك فلسطين</strong> أعلاه.</p>
+                    <p>3️⃣ اضغطي على زر <strong>إرسال الطلب عبر واتساب</strong> وأرفقي صورة الإشعار.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- تذييل الصفحة (Footer) مع زر لوحة الإدارة المخفي -->
+    <footer class="max-w-6xl mx-auto px-4 mt-10 pt-6 border-t border-rosebrand-200/60 text-center text-xs text-stone-500 space-y-2">
+        <p class="font-bold text-rosebrand-600 text-sm">أسماء ستايل | ASMA STYLE</p>
+        <p>جميع الحقوق محفوظة © 2026 • أرقى الأزياء النسائية العصرية</p>
+        <div class="pt-2">
+            <button onclick="openAdminAuth()" class="text-[11px] text-stone-400 hover:text-rosebrand-500 underline decoration-dotted transition">
+                ⚙️ إدارة المنتجات والأسعار (خاص بصاحبة المتجر)
+            </button>
+        </div>
+    </footer>
+
+    <!-- شريط سفلي عائم للموبايل لعرض السلة بسرعة -->
+    <div id="mobile-cart-bar" class="fixed bottom-3 inset-x-4 z-30 md:hidden hidden">
+        <button onclick="openCart()" class="w-full bg-rosebrand-600 text-white rounded-2xl px-5 py-3.5 shadow-xl shadow-rosebrand-600/30 flex items-center justify-between font-bold text-sm">
+            <div class="flex items-center gap-2">
+                <span class="bg-white text-rosebrand-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold" id="mobile-cart-count">0</span>
+                <span>عرض سلة المشتريات وإتمام الدفع</span>
+            </div>
+            <span id="mobile-cart-total" class="font-extrabold">0 ₪</span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة سلة المشتريات والدفع (Cart & Checkout Drawer/Modal) -->
+    <!-- ===================================================================== -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <!-- خلفية معتمة -->
+        <div onclick="closeCart()" class="fixed inset-0 bg-stone-900/50 backdrop-blur-xs transition-opacity"></div>
+
+        <!-- محتوى السلة الجانبي -->
+        <div class="fixed inset-y-0 left-0 w-full max-w-lg bg-white shadow-2xl flex flex-col z-10 fade-in">
+            <!-- رأس السلة -->
+            <div class="px-5 py-4 bg-rosebrand-50 border-b border-rosebrand-100 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🛍️</span>
+                    <h3 class="text-lg font-extrabold text-stone-800">سلة المشتريات والدفع</h3>
+                </div>
+                <button onclick="closeCart()" class="w-9 h-9 rounded-xl bg-white text-stone-500 hover:text-rosebrand-600 border border-rosebrand-100 flex items-center justify-center font-bold text-lg transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- جسم السلة القابل للتمرير -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-6">
+                <!-- قائمة المنتجات المختارة -->
+                <div>
+                    <h4 class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-3">القطع المختارة</h4>
+                    <div id="cart-items-container" class="space-y-3">
+                        <!-- يتم تعبئتها برمجياً -->
+                    </div>
+                </div>
+
+                <!-- قسم إتمام الطلب والدفع (يظهر فقط إذا كانت السلة غير فارغة) -->
+                <div id="checkout-section" class="space-y-5 hidden">
+                    <!-- ملخص الحساب -->
+                    <div class="bg-rosebrand-50/80 border border-rosebrand-200 rounded-2xl p-4 space-y-2">
+                        <div class="flex justify-between text-sm text-stone-600">
+                            <span>عدد القطع:</span>
+                            <span id="summary-count" class="font-bold text-stone-800">0</span>
+                        </div>
+                        <div class="flex justify-between text-base font-extrabold text-rosebrand-700 pt-2 border-t border-rosebrand-200/70">
+                            <span>المجموع الكلي المطلوب تحويله:</span>
+                            <span id="summary-total">0 ₪</span>
+                        </div>
+                    </div>
+
+                    <!-- بيانات الزبونة -->
+                    <div class="space-y-3">
+                        <h4 class="text-sm font-extrabold text-stone-800 flex items-center gap-1.5">
+                            <span>📋</span> <span>بيانات التوصيل والزبونة</span>
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-stone-600 mb-1">الاسم الكامل *</label>
+                                <input type="text" id="cust-name" placeholder="مثال: سارة أحمد" class="w-full bg-stone-50 border border-stone-200 focus:border-rosebrand-400 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-stone-600 mb-1">رقم الجوال *</label>
+                                <input type="tel" id="cust-phone" dir="ltr" placeholder="059xxxxxxx" class="w-full bg-stone-50 border border-stone-200 focus:border-rosebrand-400 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm text-right outline-none transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 mb-1">المدينة / العنوان بالتفصيل *</label>
+                            <input type="text" id="cust-address" placeholder="المدينة - الحي - أقرب معلم" class="w-full bg-stone-50 border border-stone-200 focus:border-rosebrand-400 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 mb-1">ملاحظات إضافية (اختياري)</label>
+                            <input type="text" id="cust-notes" placeholder="أي ملاحظة حول الطلب أو موعد التوصيل..." class="w-full bg-stone-50 border border-stone-200 focus:border-rosebrand-400 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm outline-none transition">
+                        </div>
+                    </div>
+
+                    <!-- بطاقة الدفع الرسمية (بنك فلسطين) -->
+                    <div class="rounded-2xl border-2 border-bop-red/30 bg-gradient-to-br from-white via-bop-light to-red-50/60 p-4 shadow-sm">
+                        <div class="flex items-center justify-between border-b border-red-200/70 pb-3 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <!-- شعار بنك فلسطين -->
+                                <div class="w-11 h-11 rounded-xl bg-bop-red text-white flex items-center justify-center shadow-sm">
+                                    <svg class="w-6 h-6" viewBox="0 0 64 64" fill="currentColor">
+                                        <path d="M32 6L12 18V24H52V18L32 6ZM16 28V46H22V28H16ZM29 28V46H35V28H29ZM42 28V46H48V28H42ZM10 50V56H54V50H10Z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h5 class="font-extrabold text-bop-red text-base leading-tight">بنك فلسطين</h5>
+                                    <p class="text-[11px] font-bold text-stone-500">Bank of Palestine • تحويل بنكي / PalPay</p>
+                                </div>
+                            </div>
+                            <span class="bg-bop-red text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">الدفع المعتمد</span>
+                        </div>
+
+                        <div class="space-y-2.5 text-sm">
+                            <div class="bg-white/90 rounded-xl p-2.5 border border-red-100 flex items-center justify-between">
+                                <span class="text-xs text-stone-500">اسم المستفيد:</span>
+                                <span class="font-extrabold text-stone-900">أسماء منير حسن الحناوي</span>
+                            </div>
+
+                            <div class="bg-white/90 rounded-xl p-2.5 border border-red-100 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="block text-[11px] text-stone-500">رقم التحويل / المحفظة:</span>
+                                    <span dir="ltr" class="font-mono font-extrabold text-base text-bop-red">0595850087</span>
+                                </div>
+                                <button type="button" onclick="copyTransferNumber()" class="inline-flex items-center gap-1.5 bg-bop-red hover:bg-bop-dark text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition active:scale-95">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                    <span>نسخ الرقم</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-stone-600 mt-3 leading-relaxed bg-white/70 p-2 rounded-lg border border-red-100/80">
+                            💡 <strong>ملاحظة هامة:</strong> بعد إتمام التحويل البنكي على الرقم أعلاه، اضغطي على الزر الأخضر بالأسفل لإرسال تفاصيل طلبك وإرفاق <strong>صورة إشعار التحويل</strong> مباشرة عبر واتساب.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر الإرسال النهائي عبر واتساب -->
+            <div id="cart-footer" class="p-4 bg-white border-t border-rosebrand-100 hidden">
+                <button onclick="sendOrderToWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2.5 text-sm sm:text-base transition">
+                    <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                    <span>إرسال الطلب وإشعار الدفع عبر واتساب</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة التحقق من رمز الإدارة (Admin Auth Modal) -->
+    <!-- ===================================================================== -->
+    <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeAdminAuth()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-xs"></div>
+        <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-rosebrand-100 z-10 fade-in">
+            <h3 class="text-lg font-extrabold text-stone-800 mb-1">🔐 دخول لوحة الإدارة</h3>
+            <p class="text-xs text-stone-500 mb-4">أدخلي رمز المرور الخاص بصاحبة المتجر (الافتراضي: 1234)</p>
+            <input type="password" id="admin-pin-input" onkeypress="if(event.key==='Enter') verifyAdminPin()" placeholder="••••" class="w-full text-center tracking-[0.5em] font-mono text-lg bg-rosebrand-50 border border-rosebrand-200 rounded-xl py-3 mb-4 outline-none focus:border-rosebrand-500">
+            <div class="flex gap-2">
+                <button onclick="verifyAdminPin()" class="flex-1 bg-rosebrand-600 hover:bg-rosebrand-700 text-white font-bold py-2.5 rounded-xl text-sm transition">دخول</button>
+                <button onclick="closeAdminAuth()" class="px-4 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold rounded-xl text-sm transition">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- لوحة إدارة المنتجات والأسعار (Admin Dashboard Modal) -->
+    <!-- ===================================================================== -->
+    <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5">
+        <div onclick="closeAdminPanel()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-xs"></div>
+        <div class="relative bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-rosebrand-200 z-10 fade-in overflow-hidden">
+            <!-- رأس لوحة الإدارة -->
+            <div class="px-5 py-4 bg-rosebrand-600 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-extrabold">⚙️ لوحة إدارة متجر أسماء ستايل</h3>
+                    <p class="text-xs text-rosebrand-100">أضيفي قطعاً جديدة، عدّلي الأسعار والمقاسات، أو صدّري نسخة محدثة من الموقع</p>
+                </div>
+                <button onclick="closeAdminPanel()" class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 text-white flex items-center justify-center font-bold">✕</button>
+            </div>
+
+            <!-- محتوى لوحة الإدارة -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-6">
+                <!-- نموذج إضافة / تعديل منتج -->
+                <div class="bg-rosebrand-50/70 border border-rosebrand-200 rounded-2xl p-4">
+                    <h4 id="admin-form-title" class="text-sm font-extrabold text-rosebrand-700 mb-3">➕ إضافة قطعة جديدة للمتجر</h4>
+                    <input type="hidden" id="edit-prod-id">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 mb-1">اسم القطعة *</label>
+                            <input type="text" id="prod-name" placeholder="مثال: معطف شتوي مبطن فرو" class="w-full bg-white border border-rosebrand-200 rounded-xl px-3 py-2 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 mb-1">القسم *</label>
+                            <select id="prod-category" class="w-full bg-white border border-rosebrand-200 rounded-xl px-3 py-2 text-sm outline-none">
+                                <option value="coats">معاطف شتوية فرو</option>
+                                <option value="trench">ترانش شتوي مبطن</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 mb-1">السعر (بالشيكل ₪) *</label>
+                            <input type="number" id="prod-price" placeholder="180" class="w-full bg-white border border-rosebrand-200 rounded-xl px-3 py-2 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 mb-1">الألوان المتوفرة (افصلي بفاصلة ،) *</label>
+                            <input type="text" id="prod-colors" placeholder="أزرق ملكي، جملي، بني داكن" class="w-full bg-white border border-rosebrand-200 rounded-xl px-3 py-2 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 mb-1">المقاسات المتوفرة (افصلي بفاصلة ،) *</label>
+                            <input type="text" id="prod-sizes" placeholder="ون سايز (One Size)" class="w-full bg-white border border-rosebrand-200 rounded-xl px-3 py-2 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 mb-1">رابط الصورة (اختياري)</label>
+                            <input type="text" id="prod-image" placeholder="https://..." class="w-full bg-white border border-rosebrand-200 rounded-xl px-3 py-2 text-sm outline-none">
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <label class="block text-xs font-bold text-stone-600 mb-1">وصف مختصر للقطعة</label>
+                        <input type="text" id="prod-desc" placeholder="خامة قوية وناعمة مبطنة من الداخل بفرو دافئ..." class="w-full bg-white border border-rosebrand-200 rounded-xl px-3 py-2 text-sm outline-none">
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 mt-4">
+                        <button onclick="saveProductFromAdmin()" class="bg-rosebrand-600 hover:bg-rosebrand-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-sm transition">
+                            💾 حفظ القطعة
+                        </button>
+                        <button onclick="resetAdminForm()" class="bg-white border border-stone-200 hover:bg-stone-100 text-stone-600 font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                            تفريغ الحقول
+                        </button>
+                    </div>
+                </div>
+
+                <!-- قائمة المنتجات الحالية للتعديل أو الحذف -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h4 class="text-sm font-extrabold text-stone-800">📦 المنتجات المعروضة حالياً</h4>
+                        <div class="flex gap-2">
+                            <button onclick="exportUpdatedHTML()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition">
+                                ⬇️ تحميل نسخة HTML محدثة للرفع
+                            </button>
+                            <button onclick="resetDefaultProducts()" class="bg-stone-100 hover:bg-stone-200 text-stone-600 text-xs font-bold px-3 py-2 rounded-xl transition">
+                                استعادة الافتراضي
+                            </button>
+                        </div>
+                    </div>
+                    <div id="admin-products-list" class="space-y-2.5">
+                        <!-- يتم توليدها برمجياً -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- المنطق البرمجي للمتجر (JavaScript) -->
+    <!-- ===================================================================== -->
+    <script>
+        // البيانات الافتراضية للمنتجات بناءً على بضاعة أسماء ستايل
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'prod-1',
+                name: 'ترانش شتوي مبطّن فاخر',
+                category: 'trench',
+                price: 190,
+                desc: 'إطلالة شتوية راقية بقصة أنيقة وحزام خصر، مبطّن بالكامل ليوفر الدفء والراحة للجامعة والعمل.',
+                colors: ['كحلي ملكي', 'بني شوكولاتة'],
+                sizes: ['48', '50', '52'],
+                colorSizeNote: 'الكحلي: 48، 50، 52 | البني: 50، 52',
+                badge: 'كمية محدودة',
+                image: '',
+                themeColor: '#1e3a5f'
+            },
+            {
+                id: 'prod-2',
+                name: 'معطف شتوي فاخر مبطّن فرو (تشكيلة الألوان)',
+                category: 'coats',
+                price: 180,
+                desc: 'ترند الشتوية معنا غير! مبطّن من الداخل بفرو ناعم ودافئ مع لمسة ذهبية أنيقة على الأطراف والجيوب.',
+                colors: ['أزرق ملكي', 'جملي', 'بني داكن', 'زيتوني', 'موكا', 'كراميل', 'وردي بيج'],
+                sizes: ['ون سايز (One Size)'],
+                colorSizeNote: 'مقاس مرن ومريح يناسب أغلب القياسات',
+                badge: 'ترند الشتاء 🔥',
+                image: '',
+                themeColor: '#8c6239'
+            },
+            {
+                id: 'prod-3',
+                name: 'معطف شتوي طويل فرو داخلي كثيف',
+                category: 'coats',
+                price: 195,
+                desc: 'خامة قوية وناعمة مع بطانة فرو كريمي كثيف وغطاء رأس (قبعة) دافئ لأشد أيام الشتاء برودة.',
+                colors: ['بني شوكولاتة', 'زيتوني غامق', 'بيج رملي', 'بنفسجي رمادي'],
+                sizes: ['ون سايز (One Size)'],
+                colorSizeNote: 'تصميم واسع وأنيق بلمسة أسماء ستايل',
+                badge: 'الأكثر طلباً ✨',
+                image: '',
+                themeColor: '#5c4033'
+            }
+        ];
+
+        // خريطة الألوان لعرض دوائر لونية جذابة بجانب أسماء الألوان
+        const COLOR_SWATCHES = {
+            'كحلي ملكي': '#1b2f4f',
+            'بني شوكولاتة': '#4a2c20',
+            'أزرق ملكي': '#14429c',
+            'جملي': '#a66e38',
+            'بني داكن': '#3d2b1f',
+            'زيتوني': '#556145',
+            'زيتوني غامق': '#3f4a32',
+            'موكا': '#7b5e4b',
+            'كراميل': '#9e5b32',
+            'وردي بيج': '#cfa9a2',
+            'بيج رملي': '#c2a88d',
+            'بنفسجي رمادي': '#857d8a'
+        };
+
+        // حالة التطبيق
+        let products = [];
+        let cart = [];
+        let currentCategory = 'all';
+        // حفظ اختيارات المستخدم لكل بطاقة منتج قبل الإضافة للسلة
+        let selectedOptions = {};
+
+        // تهيئة المتجر عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const savedProducts = localStorage.getItem('asma_style_products_v1');
+                products = savedProducts ? JSON.parse(savedProducts) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            } catch (e) {
+                products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            }
+
+            try {
+                const savedCart = localStorage.getItem('asma_style_cart_v1');
+                cart = savedCart ? JSON.parse(savedCart) : [];
+            } catch (e) {
+                cart = [];
+            }
+
+            initSelectedOptions();
+            renderProducts();
+            updateCartUI();
+        });
+
+        // تهيئة اللون والمقاس الافتراضي لكل منتج
+        function initSelectedOptions() {
+            products.forEach(p => {
+                if (!selectedOptions[p.id]) {
+                    selectedOptions[p.id] = {
+                        color: p.colors[0] || '',
+                        size: p.sizes[0] || ''
+                    };
+                }
+            });
+        }
+
+        // عرض إشعار لطيف أعلى الشاشة
+        function showToast(message, icon = '✨') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // نسخ رقم التحويل الخاص ببنك فلسطين
+        function copyTransferNumber() {
+            const number = '0595850087';
+            const tempInput = document.createElement('input');
+            tempInput.value = number;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ رقم التحويل (0595850087) بنجاح', '📋');
+            } catch (err) {
+                showToast('رقم التحويل: 0595850087', '🏦');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // فلترة حسب القسم
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-rosebrand-500 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-stone-700 border border-rosebrand-100 hover:bg-rosebrand-50 transition';
+                }
+            });
+            renderProducts();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            filterCategory('all');
+        }
+
+        // توليد صورة توضيحية أنيقة للمنتج في حال عدم وضع رابط صورة خارجي
+        function getProductVisualHTML(product, activeColor) {
+            const swatchHex = COLOR_SWATCHES[activeColor] || product.themeColor || '#c85a72';
+            if (product.image && product.image.trim() !== '') {
+                return `
+                    <img src="${product.image}" alt="${product.name}" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x700/fae8eb/b3435c?text=ASMA+STYLE';" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                `;
+            }
+
+            // رسم توضيحي أنيق لمعطف/ترانش على خلفية بوتيك وردية دافئة يتغير لونه حسب اللون المختار
+            return `
+                <div class="w-full h-full bg-gradient-to-b from-rosebrand-100/70 via-rosebrand-50 to-stone-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
+                    <div class="absolute top-3 left-3 opacity-20 font-serif text-xs tracking-widest text-rosebrand-700">ASMA STYLE</div>
+                    <!-- أيقونة معطف أنيقة يتغير لونها حسب اللون المختار -->
+                    <svg class="w-36 h-44 drop-shadow-md transition-colors duration-300" viewBox="0 0 160 200" fill="none">
+                        <!-- جسم المعطف -->
+                        <path d="M52 28L30 48L16 125L32 130L42 75L36 182H76V45H84V182H124L118 75L128 130L144 125L130 48L108 28L92 38H68L52 28Z" fill="${swatchHex}" />
+                        <!-- بطانة الفرو الداخلية الكريمية -->
+                        <path d="M68 38L76 45V182H84V45L92 38L84 26H76L68 38Z" fill="#f7efe5" />
+                        <!-- ياقة المعطف -->
+                        <path d="M52 28L68 38L62 56L48 42L52 28Z" fill="#f7efe5" opacity="0.9"/>
+                        <path d="M108 28L92 38L98 56L112 42L108 28Z" fill="#f7efe5" opacity="0.9"/>
+                        <!-- حزام / تفاصيل -->
+                        <rect x="40" y="92" width="36" height="6" rx="2" fill="#000000" fill-opacity="0.18"/>
+                        <rect x="84" y="92" width="36" height="6" rx="2" fill="#000000" fill-opacity="0.18"/>
+                    </svg>
+                    <div class="mt-2 inline-flex items-center gap-1.5 bg-white/90 backdrop-blur-xs px-3 py-1 rounded-full border border-rosebrand-200 shadow-xs">
+                        <span class="w-3 h-3 rounded-full border border-stone-300" style="background-color: ${swatchHex}"></span>
+                        <span class="text-xs font-bold text-stone-700">${activeColor}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // عرض بطاقات المنتجات في الشبكة
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyBox = document.getElementById('empty-search');
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+
+            const filtered = products.filter(p => {
+                const matchCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchText = !query || 
+                    p.name.toLowerCase().includes(query) || 
+                    p.desc.toLowerCase().includes(query) ||
+                    p.colors.some(c => c.toLowerCase().includes(query));
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const currentOpt = selectedOptions[product.id] || { color: product.colors[0], size: product.sizes[0] };
+
+                // أزرار اختيار اللون
+                const colorsHTML = product.colors.map(color => {
+                    const isSelected = currentOpt.color === color;
+                    const hex = COLOR_SWATCHES[color] || '#c85a72';
+                    return `
+                        <button type="button" onclick="selectProductOption('${product.id}', 'color', '${color}')"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition ${isSelected ? 'bg-rosebrand-600 text-white border-rosebrand-600 shadow-xs' : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-rosebrand-300'}">
+                            <span class="w-2.5 h-2.5 rounded-full border border-white/60 shrink-0" style="background-color: ${hex}"></span>
+                            <span>${color}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                // أزرار اختيار المقاس
+                const sizesHTML = product.sizes.map(size => {
+                    const isSelected = currentOpt.size === size;
+                    return `
+                        <button type="button" onclick="selectProductOption('${product.id}', 'size', '${size}')"
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${isSelected ? 'bg-stone-800 text-white border-stone-800 shadow-xs' : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400'}">
+                            ${size}
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <article class="bg-white rounded-3xl border border-rosebrand-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden group">
+                        <!-- صورة / عرض القطعة -->
+                        <div class="relative h-64 bg-rosebrand-50 overflow-hidden">
+                            ${getProductVisualHTML(product, currentOpt.color)}
+                            ${product.badge ? `
+                                <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-xs text-rosebrand-600 border border-rosebrand-200 text-xs font-extrabold px-3 py-1 rounded-full shadow-xs">
+                                    ${product.badge}
+                                </span>
+                            ` : ''}
+                            <div class="absolute bottom-3 left-3 bg-stone-900/85 text-white text-sm font-extrabold px-3.5 py-1.5 rounded-xl shadow-sm">
+                                ${product.price} ₪
+                            </div>
+                        </div>
+
+                        <!-- تفاصيل القطعة -->
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="text-lg font-extrabold text-stone-800 leading-snug mb-1.5">${product.name}</h3>
+                                <p class="text-xs text-stone-500 leading-relaxed">${product.desc}</p>
+                                ${product.colorSizeNote ? `
+                                    <p class="mt-2 text-[11px] font-semibold text-rosebrand-700 bg-rosebrand-50 border border-rosebrand-100 px-2.5 py-1 rounded-lg">
+                                        📌 ${product.colorSizeNote}
+                                    </p>
+                                ` : ''}
+                            </div>
+
+                            <div class="space-y-3 pt-2 border-t border-rosebrand-50">
+                                <!-- اختيار اللون -->
+                                <div>
+                                    <span class="block text-xs font-bold text-stone-600 mb-1.5">اختاري اللون:</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${colorsHTML}
+                                    </div>
+                                </div>
+
+                                <!-- اختيار المقاس -->
+                                <div>
+                                    <span class="block text-xs font-bold text-stone-600 mb-1.5">اختاري المقاس:</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${sizesHTML}
+                                    </div>
+                                </div>
+
+                                <!-- زر الإضافة للسلة -->
+                                <button type="button" onclick="addToCart('${product.id}')" 
+                                    class="w-full mt-2 bg-rosebrand-500 hover:bg-rosebrand-600 active:scale-[0.98] text-white font-extrabold py-3 px-4 rounded-2xl shadow-sm shadow-rosebrand-500/20 flex items-center justify-center gap-2 text-sm transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                    <span>أضيفي إلى السلة</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // تحديث اختيار اللون أو المقاس في البطاقة
+        function selectProductOption(productId, type, value) {
+            if (!selectedOptions[productId]) {
+                selectedOptions[productId] = {};
+            }
+            selectedOptions[productId][type] = value;
+            renderProducts();
+        }
+
+        // إضافة منتج إلى السلة
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const opt = selectedOptions[productId] || { color: product.colors[0], size: product.sizes[0] };
+            const existingIndex = cart.findIndex(item => 
+                item.productId === productId && item.color === opt.color && item.size === opt.size
+            );
+
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    productId: product.id,
+                    name: product.name,
+                    price: Number(product.price),
+                    color: opt.color,
+                    size: opt.size,
+                    qty: 1
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`, '🛍️');
+        }
+
+        // تعديل الكمية في السلة
+        function updateCartQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem('asma_style_cart_v1', JSON.stringify(cart));
+            } catch (e) {}
+        }
+
+        // تحديث واجهة السلة والعدادات
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('mobile-cart-count').textContent = totalQty;
+            document.getElementById('mobile-cart-total').textContent = `${totalPrice} ₪`;
+
+            const mobileBar = document.getElementById('mobile-cart-bar');
+            if (totalQty > 0) {
+                mobileBar.classList.remove('hidden');
+            } else {
+                mobileBar.classList.add('hidden');
+            }
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutSection = document.getElementById('checkout-section');
+            const cartFooter = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 bg-rosebrand-50/50 rounded-2xl border border-dashed border-rosebrand-200">
+                        <p class="text-3xl mb-2">🛒</p>
+                        <p class="text-sm font-bold text-stone-700">سلة المشتريات فارغة حالياً</p>
+                        <p class="text-xs text-stone-500 mt-1">اختاري قطعتك المفضلة من المتجر وأضيفيها هنا</p>
+                    </div>
+                `;
+                checkoutSection.classList.add('hidden');
+                cartFooter.classList.add('hidden');
+                return;
+            }
+
+            checkoutSection.classList.remove('hidden');
+            cartFooter.classList.remove('hidden');
+            document.getElementById('summary-count').textContent = `${totalQty} قطعة`;
+            document.getElementById('summary-total').textContent = `${totalPrice} ₪`;
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex-1">
+                        <h5 class="text-sm font-extrabold text-stone-800">${item.name}</h5>
+                        <div class="flex flex-wrap gap-1.5 mt-1">
+                            <span class="text-[11px] font-bold bg-rosebrand-100 text-rosebrand-700 px-2 py-0.5 rounded-md">اللون: ${item.color}</span>
+                            <span class="text-[11px] font-bold bg-stone-200 text-stone-700 px-2 py-0.5 rounded-md">المقاس: ${item.size}</span>
+                        </div>
+                        <p class="text-xs font-extrabold text-rosebrand-600 mt-1.5">${item.price * item.qty} ₪ <span class="text-[10px] font-normal text-stone-400">(${item.price} ₪ للقطعة)</span></p>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 bg-white border border-stone-200 rounded-xl p-1">
+                        <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-rosebrand-50 text-rosebrand-600 font-extrabold hover:bg-rosebrand-100 transition">+</button>
+                        <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+                        <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-stone-100 text-stone-600 font-extrabold hover:bg-stone-200 transition">-</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCart() {
+            document.getElementById('cart-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // إرسال الطلب وإشعار الدفع عبر واتساب (00970595850087)
+        function sendOrderToWhatsApp() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة، أضيفي قطعة أولاً', '⚠️');
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const notes = document.getElementById('cust-notes').value.trim();
+
+            if (!name || !phone || !address) {
+                showToast('يرجى إدخال الاسم ورقم الجوال والعنوان لإتمام الطلب', '⚠️');
+                return;
+            }
+
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let itemsText = cart.map((item, i) => 
+                `${i + 1}. *${item.name}*\n   - اللون: ${item.color} | المقاس: ${item.size}\n   - الكمية: ${item.qty} × ${item.price} ₪ = *${item.qty * item.price} ₪*`
+            ).join('\n\n');
+
+            const message = 
+`🌸 *طلب جديد من متجر أسماء ستايل (ASMA STYLE)* 🌸
+
+🛍️ *تفاصيل الطلب:*
+${itemsText}
+
+💰 *المجموع الكلي:* *${totalPrice} ₪*
+
+👤 *بيانات الزبونة:*
+• الاسم: ${name}
+• الجوال: ${phone}
+• العنوان: ${address}${notes ? `\n• ملاحظات: ${notes}` : ''}
+
+🏦 *بيانات الدفع (بنك فلسطين):*
+• المستفيد: أسماء منير حسن الحناوي
+• رقم التحويل: 0595850087
+
+📎 *(مرفق صورة إشعار التحويل البنكي لتأكيد الطلب)* ✅`;
+
+            const whatsappNumber = '970595850087';
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // =====================================================================
+        // وظائف لوحة الإدارة المدمجة (Admin Panel Functions)
+        // =====================================================================
+        function openAdminAuth() {
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('admin-auth-modal').classList.remove('hidden');
+            document.getElementById('admin-auth-modal').classList.add('flex');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        }
+
+        function closeAdminAuth() {
+            document.getElementById('admin-auth-modal').classList.add('hidden');
+            document.getElementById('admin-auth-modal').classList.remove('flex');
+        }
+
+        function verifyAdminPin() {
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            if (pin === '1234') {
+                closeAdminAuth();
+                openAdminPanel();
+            } else {
+                showToast('رمز المرور غير صحيح', '❌');
+            }
+        }
+
+        function openAdminPanel() {
+            renderAdminProductsList();
+            document.getElementById('admin-panel-modal').classList.remove('hidden');
+            document.getElementById('admin-panel-modal').classList.add('flex');
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('admin-panel-modal').classList.add('hidden');
+            document.getElementById('admin-panel-modal').classList.remove('flex');
+        }
+
+        function renderAdminProductsList() {
+            const list = document.getElementById('admin-products-list');
+            list.innerHTML = products.map(p => `
+                <div class="bg-stone-50 border border-stone-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h5 class="font-extrabold text-sm text-stone-800">${p.name} <span class="text-rosebrand-600">(${p.price} ₪)</span></h5>
+                        <p class="text-xs text-stone-500 mt-0.5">الألوان: ${p.colors.join('، ')}</p>
+                        <p class="text-xs text-stone-500">المقاسات: ${p.sizes.join('، ')}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="editProductInAdmin('${p.id}')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs px-3 py-1.5 rounded-xl transition">✏️ تعديل</button>
+                        <button onclick="deleteProductInAdmin('${p.id}')" class="bg-red-100 hover:bg-red-200 text-red-700 font-bold text-xs px-3 py-1.5 rounded-xl transition">🗑️ حذف</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function editProductInAdmin(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('admin-form-title').textContent = `✏️ تعديل القطعة: ${p.name}`;
+            document.getElementById('edit-prod-id').value = p.id;
+            document.getElementById('prod-name').value = p.name;
+            document.getElementById('prod-category').value = p.category;
+            document.getElementById('prod-price').value = p.price;
+            document.getElementById('prod-colors').value = p.colors.join('، ');
+            document.getElementById('prod-sizes').value = p.sizes.join('، ');
+            document.getElementById('prod-image').value = p.image || '';
+            document.getElementById('prod-desc').value = p.desc || '';
+        }
+
+        function resetAdminForm() {
+            document.getElementById('admin-form-title').textContent = '➕ إضافة قطعة جديدة للمتجر';
+            document.getElementById('edit-prod-id').value = '';
+            document.getElementById('prod-name').value = '';
+            document.getElementById('prod-price').value = '';
+            document.getElementById('prod-colors').value = '';
+            document.getElementById('prod-sizes').value = '';
+            document.getElementById('prod-image').value = '';
+            document.getElementById('prod-desc').value = '';
+        }
+
+        function saveProductFromAdmin() {
+            const editId = document.getElementById('edit-prod-id').value;
+            const name = document.getElementById('prod-name').value.trim();
+            const category = document.getElementById('prod-category').value;
+            const price = Number(document.getElementById('prod-price').value);
+            const colorsRaw = document.getElementById('prod-colors').value.trim();
+            const sizesRaw = document.getElementById('prod-sizes').value.trim();
+            const image = document.getElementById('prod-image').value.trim();
+            const desc = document.getElementById('prod-desc').value.trim();
+
+            if (!name || !price || !colorsRaw || !sizesRaw) {
+                showToast('يرجى تعبئة الاسم والسعر والألوان والمقاسات', '⚠️');
+                return;
+            }
+
+            const colors = colorsRaw.split(/[،,]/).map(s => s.trim()).filter(Boolean);
+            const sizes = sizesRaw.split(/[،,]/).map(s => s.trim()).filter(Boolean);
+
+            if (editId) {
+                const idx = products.findIndex(p => p.id === editId);
+                if (idx > -1) {
+                    products[idx] = {
+                        ...products[idx],
+                        name, category, price, colors, sizes, image,
+                        desc: desc || products[idx].desc
+                    };
+                }
+                showToast('تم تحديث بيانات القطعة بنجاح', '✅');
+            } else {
+                products.unshift({
+                    id: 'prod-' + Date.now(),
+                    name,
+                    category,
+                    price,
+                    desc: desc || 'قطعة أنيقة ومميزة من تشكيلة أسماء ستايل.',
+                    colors,
+                    sizes,
+                    colorSizeNote: '',
+                    badge: 'جديد ✨',
+                    image,
+                    themeColor: '#c85a72'
+                });
+                showToast('تمت إضافة القطعة الجديدة للمتجر', '🎉');
+            }
+
+            localStorage.setItem('asma_style_products_v1', JSON.stringify(products));
+            initSelectedOptions();
+            renderProducts();
+            renderAdminProductsList();
+            resetAdminForm();
+        }
+
+        function deleteProductInAdmin(id) {
+            products = products.filter(p => p.id !== id);
+            localStorage.setItem('asma_style_products_v1', JSON.stringify(products));
+            renderProducts();
+            renderAdminProductsList();
+            showToast('تم حذف القطعة', '🗑️');
+        }
+
+        function resetDefaultProducts() {
+            products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            localStorage.setItem('asma_style_products_v1', JSON.stringify(products));
+            initSelectedOptions();
+            renderProducts();
+            renderAdminProductsList();
+            showToast('تمت استعادة المنتجات الافتراضية', '🔄');
+        }
+
+        // تصدير ملف HTML محدث يتضمن التعديلات الجديدة لرفعه للزبائن
+        function exportUpdatedHTML() {
+            let htmlContent = document.documentElement.outerHTML;
+            const serializedProducts = JSON.stringify(products, null, 4);
+            htmlContent = htmlContent.replace(
+                /const DEFAULT_PRODUCTS = \[[\s\S]*?\];/,
+                `const DEFAULT_PRODUCTS = ${serializedProducts};`
+            );
+            const blob = new Blob(['<!DOCTYPE html>\n' + htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'asma_style_store_updated.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل الملف المحدث وجاهز للنشر!', '⬇️');
+        }
+    </script>
+</body>
+</html>
