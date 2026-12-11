@@ -144,8 +144,8 @@
                 <div class="bg-white/90 border border-rosebrand-100 px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5">
                     <span>🏦</span> <span>دفع سهل عبر بنك فلسطين</span>
                 </div>
-                <div class="bg-white/90 border border-rosebrand-100 px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5">
-                    <span>🚚</span> <span>توصيل سريع ومتابعة عبر واتساب</span>
+                <div class="bg-rosebrand-600 text-white border border-rosebrand-600 px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5 font-extrabold">
+                    <span>🚚</span> <span>التوصيل: داخل غزة 15 ₪ | الوسطى وخانيونس 20 ₪</span>
                 </div>
             </div>
         </div>
@@ -154,22 +154,14 @@
     <!-- شريط الفلترة والبحث -->
     <main class="max-w-6xl mx-auto px-4 pt-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-            <!-- أزرار الأقسام -->
+            <!-- أزرار الأقسام الديناميكية -->
             <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-rosebrand-500 text-white shadow-sm transition">
-                    جميع القطع
-                </button>
-                <button onclick="filterCategory('coats')" data-cat="coats" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-stone-700 border border-rosebrand-100 hover:bg-rosebrand-50 transition">
-                    معاطف شتوية فرو
-                </button>
-                <button onclick="filterCategory('trench')" data-cat="trench" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-stone-700 border border-rosebrand-100 hover:bg-rosebrand-50 transition">
-                    ترانش شتوي مبطن
-                </button>
+                <!-- يتم توليد أزرار الأقسام تلقائياً عبر JavaScript -->
             </div>
 
             <!-- حقل البحث السريع -->
             <div class="relative w-full sm:w-64">
-                <input type="text" id="search-input" oninput="renderProducts()" placeholder="ابحثي عن موديل أو لون..." class="w-full bg-white border border-rosebrand-200 focus:border-rosebrand-400 focus:ring-2 focus:ring-rosebrand-100 rounded-xl pl-9 pr-3.5 py-2.5 text-sm outline-none transition">
+                <input type="text" id="search-input" oninput="renderProducts()" placeholder="ابحثي عن موديل، قسم، أو لون..." class="w-full bg-white border border-rosebrand-200 focus:border-rosebrand-400 focus:ring-2 focus:ring-rosebrand-100 rounded-xl pl-9 pr-3.5 py-2.5 text-sm outline-none transition">
                 <svg class="w-4 h-4 text-rosebrand-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
                 </svg>
@@ -235,7 +227,7 @@
         <p>جميع الحقوق محفوظة © 2026 • أرقى الأزياء النسائية العصرية</p>
         <div class="pt-2">
             <button onclick="openAdminAuth()" class="text-[11px] text-stone-400 hover:text-rosebrand-500 underline decoration-dotted transition">
-                ⚙️ إدارة المنتجات والأسعار (خاص بصاحبة المتجر)
+                ⚙️ إدارة المتجر (خاص بصاحبة المتجر)
             </button>
         </div>
     </footer>
@@ -283,14 +275,28 @@
 
                 <!-- قسم إتمام الطلب والدفع (يظهر فقط إذا كانت السلة غير فارغة) -->
                 <div id="checkout-section" class="space-y-5 hidden">
+                    <!-- تنبيه أسعار التوصيل داخل السلة -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-extrabold text-amber-900">
+                        <span class="flex items-center gap-1.5"><span>🚚</span> <span>أسعار التوصيل:</span></span>
+                        <span>داخل غزة 15 ₪ | الوسطى وخانيونس 20 ₪</span>
+                    </div>
+
                     <!-- ملخص الحساب -->
                     <div class="bg-rosebrand-50/80 border border-rosebrand-200 rounded-2xl p-4 space-y-2">
                         <div class="flex justify-between text-sm text-stone-600">
                             <span>عدد القطع:</span>
                             <span id="summary-count" class="font-bold text-stone-800">0</span>
                         </div>
+                        <div class="flex justify-between text-sm text-stone-600">
+                            <span>مجموع القطع:</span>
+                            <span id="summary-subtotal" class="font-bold text-stone-800">0 ₪</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-stone-600">
+                            <span>رسوم التوصيل:</span>
+                            <span id="summary-delivery" class="font-bold text-rosebrand-600">اختاري منطقة التوصيل</span>
+                        </div>
                         <div class="flex justify-between text-base font-extrabold text-rosebrand-700 pt-2 border-t border-rosebrand-200/70">
-                            <span>المجموع الكلي المطلوب تحويله:</span>
+                            <span>الإجمالي النهائي شامل التوصيل:</span>
                             <span id="summary-total">0 ₪</span>
                         </div>
                     </div>
@@ -310,9 +316,19 @@
                                 <input type="tel" id="cust-phone" dir="ltr" placeholder="059xxxxxxx" class="w-full bg-stone-50 border border-stone-200 focus:border-rosebrand-400 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm text-right outline-none transition">
                             </div>
                         </div>
-                        <div>
-                            <label class="block text-xs font-bold text-stone-600 mb-1">المدينة / العنوان بالتفصيل *</label>
-                            <input type="text" id="cust-address" placeholder="المدينة - الحي - أقرب معلم" class="w-full bg-stone-50 border border-stone-200 focus:border-rosebrand-400 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm outline-none transition">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-stone-600 mb-1">منطقة التوصيل *</label>
+                                <select id="cust-area" onchange="updateCartUI()" class="w-full bg-stone-50 border border-stone-200 focus:border-rosebrand-400 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm font-bold text-stone-800 outline-none transition">
+                                    <option value="">-- اختاري منطقة التوصيل --</option>
+                                    <option value="gaza">داخل غزة (15 ₪)</option>
+                                    <option value="middle_khan">الوسطى وخانيونس (20 ₪)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-stone-600 mb-1">الحي / العنوان بالتفصيل *</label>
+                                <input type="text" id="cust-address" placeholder="الحي - الشارع - أقرب معلم" class="w-full bg-stone-50 border border-stone-200 focus:border-rosebrand-400 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm outline-none transition">
+                            </div>
                         </div>
 
                         <!-- حقول الطول والوزن لتأكيد المقاس -->
@@ -358,6 +374,11 @@
                         </div>
 
                         <div class="space-y-2.5 text-sm">
+                            <div class="bg-white/90 rounded-xl p-2.5 border border-red-100 flex items-center justify-between">
+                                <span class="text-xs text-stone-500">المبلغ الإجمالي للتحويل:</span>
+                                <span id="bop-transfer-amount" class="font-extrabold text-bop-red text-base">0 ₪</span>
+                            </div>
+
                             <div class="bg-white/90 rounded-xl p-2.5 border border-red-100 flex items-center justify-between">
                                 <span class="text-xs text-stone-500">اسم المستفيد:</span>
                                 <span class="font-extrabold text-stone-900">أسماء منير حسن الحناوي</span>
@@ -425,6 +446,25 @@
 
             <!-- محتوى لوحة الإدارة -->
             <div class="flex-1 overflow-y-auto p-5 space-y-6">
+                <!-- إدارة الأقسام المخصصة -->
+                <div class="bg-white border border-rosebrand-200 rounded-2xl p-4 shadow-2xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h4 class="text-sm font-extrabold text-stone-800">🗂️ إدارة أقسام المتجر (غير محدودة)</h4>
+                            <p class="text-[11px] text-stone-500">أضيفي أي قسم جديد (فساتين، عبايات، أطقم كاجوال، حقائب...) وسيظهر فوراً للزبونات</p>
+                        </div>
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <input type="text" id="new-category-input" onkeypress="if(event.key==='Enter') addCustomCategoryFromBar()" placeholder="اسم القسم الجديد..." class="flex-1 sm:w-48 bg-rosebrand-50/50 border border-rosebrand-200 focus:border-rosebrand-400 rounded-xl px-3 py-1.5 text-xs outline-none">
+                            <button type="button" onclick="addCustomCategoryFromBar()" class="bg-rosebrand-500 hover:bg-rosebrand-600 text-white font-bold text-xs px-3.5 py-1.5 rounded-xl shadow-2xs transition shrink-0">
+                                + إضافة قسم
+                            </button>
+                        </div>
+                    </div>
+                    <div id="admin-categories-list" class="flex flex-wrap gap-2">
+                        <!-- يتم توليد شارات الأقسام هنا -->
+                    </div>
+                </div>
+
                 <!-- نموذج إضافة / تعديل منتج -->
                 <div class="bg-rosebrand-50/70 border border-rosebrand-200 rounded-2xl p-4">
                     <h4 id="admin-form-title" class="text-sm font-extrabold text-rosebrand-700 mb-3">➕ إضافة قطعة جديدة للمتجر</h4>
@@ -436,10 +476,10 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-stone-600 mb-1">القسم *</label>
-                            <select id="prod-category" class="w-full bg-white border border-rosebrand-200 rounded-xl px-3 py-2 text-sm outline-none">
-                                <option value="coats">معاطف شتوية فرو</option>
-                                <option value="trench">ترانش شتوي مبطن</option>
+                            <select id="prod-category" onchange="handleAdminCategorySelectChange()" class="w-full bg-white border border-rosebrand-200 rounded-xl px-3 py-2 text-sm font-bold text-stone-800 outline-none">
+                                <!-- يتم تعبئة الأقسام ديناميكياً + خيار إضافة قسم جديد -->
                             </select>
+                            <input type="text" id="prod-custom-category" placeholder="اكتبي اسم القسم الجديد هنا..." class="hidden mt-2 w-full bg-white border-2 border-rosebrand-400 focus:border-rosebrand-600 rounded-xl px-3 py-2 text-sm font-bold text-rosebrand-800 outline-none transition">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-stone-600 mb-1">السعر (بالشيكل ₪) *</label>
@@ -536,14 +576,20 @@
     <!-- المنطق البرمجي للمتجر (JavaScript) -->
     <!-- ===================================================================== -->
     <script>
+        // الأقسام الافتراضية القابلة للتوسع بحرية
+        const DEFAULT_CATEGORIES = [
+            'معاطف شتوية فرو',
+            'ترانش شتوي'
+        ];
+
         // البيانات الافتراضية للمنتجات بناءً على بضاعة أسماء ستايل
         const DEFAULT_PRODUCTS = [
             {
                 id: 'prod-1',
                 name: 'ترانش شتوي مبطّن فاخر',
-                category: 'trench',
-                price: 190,
-                desc: 'إطلالة شتوية راقية بقصة أنيقة وحزام خصر، مبطّن بالكامل ليوفر الدفء والراحة للجامعة والعمل.',
+                category: 'ترانش شتوي',
+                price: 160,
+                desc: 'إطلالة شتوية راقية بقماش مبطّن عالي الجودة - متبقي بالكحلي: 48، 50، 52 | بالبني: 50، 52',
                 colors: ['كحلي ملكي', 'بني شوكولاتة'],
                 sizes: ['48', '50', '52'],
                 colorSizeNote: 'الكحلي: 48، 50، 52 | البني: 50، 52',
@@ -553,29 +599,16 @@
             },
             {
                 id: 'prod-2',
-                name: 'معطف شتوي فاخر مبطّن فرو (تشكيلة الألوان)',
-                category: 'coats',
+                name: 'معطف شتوي فاخر مبطّن فرو',
+                category: 'معاطف شتوية فرو',
                 price: 180,
-                desc: 'ترند الشتوية معنا غير! مبطّن من الداخل بفرو ناعم ودافئ مع لمسة ذهبية أنيقة على الأطراف والجيوب.',
-                colors: ['أزرق ملكي', 'جملي', 'بني داكن', 'زيتوني', 'موكا', 'كراميل', 'وردي بيج'],
+                desc: 'مبطن من الداخل بفرو ناعم ودافئ، خامة قوية وناعمة، ترند الشتوية',
+                colors: ['أزرق ملكي', 'جملي بفرو رمادي', 'بني داكن', 'بني بفرو زيتوني', 'أخضر زيتوني', 'كراميل', 'قرفي', 'موكا'],
                 sizes: ['ون سايز (One Size)'],
                 colorSizeNote: 'مقاس مرن ومريح يناسب أغلب القياسات',
                 badge: 'ترند الشتاء 🔥',
                 image: '',
                 themeColor: '#8c6239'
-            },
-            {
-                id: 'prod-3',
-                name: 'معطف شتوي طويل فرو داخلي كثيف',
-                category: 'coats',
-                price: 195,
-                desc: 'خامة قوية وناعمة مع بطانة فرو كريمي كثيف وغطاء رأس (قبعة) دافئ لأشد أيام الشتاء برودة.',
-                colors: ['بني شوكولاتة', 'زيتوني غامق', 'بيج رملي', 'بنفسجي رمادي'],
-                sizes: ['ون سايز (One Size)'],
-                colorSizeNote: 'تصميم واسع وأنيق بلمسة أسماء ستايل',
-                badge: 'الأكثر طلباً ✨',
-                image: '',
-                themeColor: '#5c4033'
             }
         ];
 
@@ -585,17 +618,22 @@
             'بني شوكولاتة': '#4a2c20',
             'أزرق ملكي': '#14429c',
             'جملي': '#a66e38',
+            'جملي بفرو رمادي': '#a66e38',
             'بني داكن': '#3d2b1f',
+            'بني بفرو زيتوني': '#5c4738',
             'زيتوني': '#556145',
+            'أخضر زيتوني': '#556145',
             'زيتوني غامق': '#3f4a32',
             'موكا': '#7b5e4b',
             'كراميل': '#9e5b32',
+            'قرفي': '#8a4b2b',
             'وردي بيج': '#cfa9a2',
             'بيج رملي': '#c2a88d',
             'بنفسجي رمادي': '#857d8a'
         };
 
         // حالة التطبيق
+        let categories = [];
         let products = [];
         let cart = [];
         let currentCategory = 'all';
@@ -605,10 +643,20 @@
         // تهيئة المتجر عند تحميل الصفحة
         window.addEventListener('DOMContentLoaded', () => {
             try {
-                const savedProducts = localStorage.getItem('asma_style_products_v1');
+                const savedProducts = localStorage.getItem('asma_style_products_v2');
                 products = savedProducts ? JSON.parse(savedProducts) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
             } catch (e) {
                 products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            }
+
+            try {
+                const savedCats = localStorage.getItem('asma_style_categories_v2');
+                const baseCats = savedCats ? JSON.parse(savedCats) : [...DEFAULT_CATEGORIES];
+                // دمج أي قسم مستخدم في المنتجات تلقائياً
+                const productCats = products.map(p => (p.category || '').trim()).filter(Boolean);
+                categories = Array.from(new Set([...baseCats, ...productCats]));
+            } catch (e) {
+                categories = Array.from(new Set([...DEFAULT_CATEGORIES, ...products.map(p => p.category).filter(Boolean)]));
             }
 
             try {
@@ -619,9 +667,56 @@
             }
 
             initSelectedOptions();
+            renderCategoryFilters();
             renderProducts();
             updateCartUI();
         });
+
+        function persistCategories() {
+            try {
+                localStorage.setItem('asma_style_categories_v2', JSON.stringify(categories));
+            } catch (e) {}
+        }
+
+        function persistProducts() {
+            try {
+                localStorage.setItem('asma_style_products_v2', JSON.stringify(products));
+            } catch (e) {}
+        }
+
+        // الحصول على كل الأقسام الفريدة المتاحة للعرض (المخزنة + المستخدمة في المنتجات)
+        function getAllUniqueCategories() {
+            const fromProducts = products.map(p => (p.category || '').trim()).filter(Boolean);
+            return Array.from(new Set([...categories, ...fromProducts]));
+        }
+
+        // رسم أزرار تصفية الأقسام في واجهة المتجر تلقائياً
+        function renderCategoryFilters() {
+            const container = document.getElementById('category-filters');
+            if (!container) return;
+
+            const uniqueCats = getAllUniqueCategories();
+            if (currentCategory !== 'all' && !uniqueCats.includes(currentCategory)) {
+                currentCategory = 'all';
+            }
+
+            const allBtnClass = currentCategory === 'all'
+                ? 'cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-rosebrand-500 text-white shadow-sm transition'
+                : 'cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-stone-700 border border-rosebrand-100 hover:bg-rosebrand-50 transition';
+
+            let html = `<button onclick="filterCategory('all')" data-cat="all" class="${allBtnClass}">الكل</button>`;
+
+            uniqueCats.forEach(cat => {
+                const isActive = currentCategory === cat;
+                const btnClass = isActive
+                    ? 'cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-rosebrand-500 text-white shadow-sm transition'
+                    : 'cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-stone-700 border border-rosebrand-100 hover:bg-rosebrand-50 transition';
+                const safeCatAttr = cat.replace(/'/g, "\\'");
+                html += `<button onclick="filterCategory('${safeCatAttr}')" data-cat="${cat}" class="${btnClass}">${cat}</button>`;
+            });
+
+            container.innerHTML = html;
+        }
 
         // تهيئة اللون والمقاس الافتراضي لكل منتج
         function initSelectedOptions() {
@@ -669,13 +764,7 @@
         // فلترة حسب القسم
         function filterCategory(cat) {
             currentCategory = cat;
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.className = 'cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-rosebrand-500 text-white shadow-sm transition';
-                } else {
-                    btn.className = 'cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-stone-700 border border-rosebrand-100 hover:bg-rosebrand-50 transition';
-                }
-            });
+            renderCategoryFilters();
             renderProducts();
         }
 
@@ -730,6 +819,7 @@
                 const matchCat = currentCategory === 'all' || p.category === currentCategory;
                 const matchText = !query || 
                     p.name.toLowerCase().includes(query) || 
+                    (p.category && p.category.toLowerCase().includes(query)) ||
                     p.desc.toLowerCase().includes(query) ||
                     p.colors.some(c => c.toLowerCase().includes(query));
                 return matchCat && matchText;
@@ -787,6 +877,11 @@
                         <!-- تفاصيل القطعة -->
                         <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
                             <div>
+                                ${product.category ? `
+                                    <span class="inline-block text-[11px] font-bold text-rosebrand-600 bg-rosebrand-50 border border-rosebrand-100 px-2.5 py-0.5 rounded-lg mb-1.5">
+                                        ${product.category}
+                                    </span>
+                                ` : ''}
                                 <h3 class="text-lg font-extrabold text-stone-800 leading-snug mb-1.5">${product.name}</h3>
                                 <p class="text-xs text-stone-500 leading-relaxed">${product.desc}</p>
                                 ${product.colorSizeNote ? `
@@ -880,14 +975,29 @@
             } catch (e) {}
         }
 
+        // الحصول على تفاصيل منطقة ورسوم التوصيل المختارة
+        function getDeliveryDetails() {
+            const areaSelect = document.getElementById('cust-area');
+            const val = areaSelect ? areaSelect.value : '';
+            if (val === 'gaza') {
+                return { selected: true, label: 'داخل غزة', fee: 15 };
+            }
+            if (val === 'middle_khan') {
+                return { selected: true, label: 'الوسطى وخانيونس', fee: 20 };
+            }
+            return { selected: false, label: '', fee: 0 };
+        }
+
         // تحديث واجهة السلة والعدادات
         function updateCartUI() {
             const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const subtotalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const delivery = getDeliveryDetails();
+            const grandTotal = subtotalPrice + delivery.fee;
 
             document.getElementById('cart-badge').textContent = totalQty;
             document.getElementById('mobile-cart-count').textContent = totalQty;
-            document.getElementById('mobile-cart-total').textContent = `${totalPrice} ₪`;
+            document.getElementById('mobile-cart-total').textContent = `${grandTotal} ₪`;
 
             const mobileBar = document.getElementById('mobile-cart-bar');
             if (totalQty > 0) {
@@ -916,7 +1026,23 @@
             checkoutSection.classList.remove('hidden');
             cartFooter.classList.remove('hidden');
             document.getElementById('summary-count').textContent = `${totalQty} قطعة`;
-            document.getElementById('summary-total').textContent = `${totalPrice} ₪`;
+            document.getElementById('summary-subtotal').textContent = `${subtotalPrice} ₪`;
+
+            const deliveryEl = document.getElementById('summary-delivery');
+            if (delivery.selected) {
+                deliveryEl.textContent = `${delivery.fee} ₪ (${delivery.label})`;
+                deliveryEl.className = 'font-bold text-stone-800';
+            } else {
+                deliveryEl.textContent = 'اختاري منطقة التوصيل';
+                deliveryEl.className = 'font-bold text-rosebrand-600';
+            }
+
+            const grandTotalText = delivery.selected ? `${grandTotal} ₪` : `${subtotalPrice} ₪ + التوصيل`;
+            document.getElementById('summary-total').textContent = grandTotalText;
+            const bopAmountEl = document.getElementById('bop-transfer-amount');
+            if (bopAmountEl) {
+                bopAmountEl.textContent = grandTotalText;
+            }
 
             container.innerHTML = cart.map((item, idx) => `
                 <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 flex items-center justify-between gap-3">
@@ -957,17 +1083,25 @@
 
             const name = document.getElementById('cust-name').value.trim();
             const phone = document.getElementById('cust-phone').value.trim();
+            const delivery = getDeliveryDetails();
             const address = document.getElementById('cust-address').value.trim();
             const height = document.getElementById('cust-height').value.trim();
             const weight = document.getElementById('cust-weight').value.trim();
             const notes = document.getElementById('cust-notes').value.trim();
+
+            if (!delivery.selected) {
+                showToast('يرجى اختيار منطقة التوصيل (داخل غزة 15 ₪ أو الوسطى وخانيونس 20 ₪)', '🚚');
+                document.getElementById('cust-area').focus();
+                return;
+            }
 
             if (!name || !phone || !address || !height || !weight) {
                 showToast('يرجى إدخال الاسم، الجوال، العنوان، الطول، والوزن لتأكيد المقاس', '⚠️');
                 return;
             }
 
-            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const subtotalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const grandTotal = subtotalPrice + delivery.fee;
 
             let itemsText = cart.map((item, i) => 
                 `${i + 1}. *${item.name}*\n   - اللون: ${item.color} | المقاس: ${item.size}\n   - الكمية: ${item.qty} × ${item.price} ₪ = *${item.qty * item.price} ₪*`
@@ -979,12 +1113,16 @@
 🛍️ *تفاصيل الطلب:*
 ${itemsText}
 
-💰 *المجموع الكلي:* *${totalPrice} ₪*
+💵 *ملخص الحساب:*
+• مجموع القطع: ${subtotalPrice} ₪
+• التوصيل (${delivery.label}): ${delivery.fee} ₪
+• *الإجمالي النهائي شامل التوصيل:* *${grandTotal} ₪*
 
 👤 *بيانات الزبونة وتأكيد المقاس:*
 • الاسم: ${name}
 • الجوال: ${phone}
-• العنوان: ${address}
+• منطقة التوصيل: ${delivery.label}
+• العنوان بالتفصيل: ${address}
 • الطول: ${height} سم | الوزن: ${weight} كغم${notes ? `\n• ملاحظات: ${notes}` : ''}
 
 🏦 *بيانات الدفع (بنك فلسطين):*
@@ -1015,7 +1153,7 @@ ${itemsText}
 
         function verifyAdminPin() {
             const pin = document.getElementById('admin-pin-input').value.trim();
-            if (pin === '1234') {
+            if (pin === '2825') {
                 closeAdminAuth();
                 openAdminPanel();
             } else {
@@ -1024,6 +1162,8 @@ ${itemsText}
         }
 
         function openAdminPanel() {
+            populateAdminCategorySelect();
+            renderAdminCategoriesList();
             renderAdminProductsList();
             document.getElementById('admin-panel-modal').classList.remove('hidden');
             document.getElementById('admin-panel-modal').classList.add('flex');
@@ -1034,12 +1174,113 @@ ${itemsText}
             document.getElementById('admin-panel-modal').classList.remove('flex');
         }
 
+        // تعبئة قائمة اختيار القسم في نموذج إضافة/تعديل المنتج + خيار إضافة قسم جديد
+        function populateAdminCategorySelect(selectedCat = '') {
+            const selectEl = document.getElementById('prod-category');
+            const customInput = document.getElementById('prod-custom-category');
+            if (!selectEl) return;
+
+            const uniqueCats = getAllUniqueCategories();
+            let optionsHTML = uniqueCats.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+            optionsHTML += `<option value="__NEW_CATEGORY__">➕ إضافة قسم جديد...</option>`;
+            selectEl.innerHTML = optionsHTML;
+
+            if (selectedCat && uniqueCats.includes(selectedCat)) {
+                selectEl.value = selectedCat;
+                customInput.classList.add('hidden');
+                customInput.value = '';
+            } else if (selectedCat) {
+                selectEl.value = '__NEW_CATEGORY__';
+                customInput.classList.remove('hidden');
+                customInput.value = selectedCat;
+            } else if (uniqueCats.length > 0) {
+                selectEl.value = uniqueCats[0];
+                customInput.classList.add('hidden');
+                customInput.value = '';
+            } else {
+                selectEl.value = '__NEW_CATEGORY__';
+                customInput.classList.remove('hidden');
+                customInput.value = '';
+            }
+        }
+
+        function handleAdminCategorySelectChange() {
+            const selectEl = document.getElementById('prod-category');
+            const customInput = document.getElementById('prod-custom-category');
+            if (selectEl.value === '__NEW_CATEGORY__') {
+                customInput.classList.remove('hidden');
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+                customInput.value = '';
+            }
+        }
+
+        // عرض وإدارة الأقسام المخصصة داخل لوحة الإدارة
+        function renderAdminCategoriesList() {
+            const listEl = document.getElementById('admin-categories-list');
+            if (!listEl) return;
+
+            const uniqueCats = getAllUniqueCategories();
+            if (uniqueCats.length === 0) {
+                listEl.innerHTML = `<span class="text-xs text-stone-400">لا توجد أقسام مضافة بعد</span>`;
+                return;
+            }
+
+            listEl.innerHTML = uniqueCats.map(cat => {
+                const count = products.filter(p => p.category === cat).length;
+                const safeCatAttr = cat.replace(/'/g, "\\'");
+                return `
+                    <div class="inline-flex items-center gap-1.5 bg-rosebrand-50 border border-rosebrand-200 text-rosebrand-800 text-xs font-bold px-3 py-1.5 rounded-xl">
+                        <span>${cat}</span>
+                        <span class="text-[10px] bg-white text-rosebrand-600 px-1.5 py-0.5 rounded-md border border-rosebrand-100">${count}</span>
+                        <button type="button" onclick="deleteCustomCategory('${safeCatAttr}')" title="حذف القسم" class="mr-1 text-stone-400 hover:text-red-600 font-extrabold transition">✕</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addCustomCategoryFromBar() {
+            const input = document.getElementById('new-category-input');
+            const newCat = input.value.trim();
+            if (!newCat) {
+                showToast('اكتبي اسم القسم الجديد أولاً', '⚠️');
+                return;
+            }
+            if (!categories.includes(newCat)) {
+                categories.push(newCat);
+                persistCategories();
+            }
+            input.value = '';
+            populateAdminCategorySelect(newCat);
+            renderAdminCategoriesList();
+            renderCategoryFilters();
+            showToast(`تمت إضافة قسم "${newCat}" بنجاح`, '🗂️');
+        }
+
+        function deleteCustomCategory(catName) {
+            const inUse = products.some(p => p.category === catName);
+            if (inUse) {
+                showToast(`لا يمكن حذف قسم "${catName}" لوجود قطع مرتبطة به حالياً`, '⚠️');
+                return;
+            }
+            categories = categories.filter(c => c !== catName);
+            persistCategories();
+            populateAdminCategorySelect();
+            renderAdminCategoriesList();
+            renderCategoryFilters();
+            showToast(`تم حذف قسم "${catName}"`, '🗑️');
+        }
+
         function renderAdminProductsList() {
             const list = document.getElementById('admin-products-list');
             list.innerHTML = products.map(p => `
                 <div class="bg-stone-50 border border-stone-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <h5 class="font-extrabold text-sm text-stone-800">${p.name} <span class="text-rosebrand-600">(${p.price} ₪)</span></h5>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h5 class="font-extrabold text-sm text-stone-800">${p.name} <span class="text-rosebrand-600">(${p.price} ₪)</span></h5>
+                            ${p.category ? `<span class="text-[10px] font-bold bg-rosebrand-100 text-rosebrand-700 px-2 py-0.5 rounded-md">${p.category}</span>` : ''}
+                        </div>
                         <p class="text-xs text-stone-500 mt-0.5">الألوان: ${p.colors.join('، ')}</p>
                         <p class="text-xs text-stone-500">المقاسات: ${p.sizes.join('، ')}</p>
                     </div>
@@ -1057,7 +1298,7 @@ ${itemsText}
             document.getElementById('admin-form-title').textContent = `✏️ تعديل القطعة: ${p.name}`;
             document.getElementById('edit-prod-id').value = p.id;
             document.getElementById('prod-name').value = p.name;
-            document.getElementById('prod-category').value = p.category;
+            populateAdminCategorySelect(p.category);
             document.getElementById('prod-price').value = p.price;
             document.getElementById('prod-colors').value = p.colors.join('، ');
             document.getElementById('prod-sizes').value = p.sizes.join('، ');
@@ -1070,6 +1311,7 @@ ${itemsText}
             document.getElementById('admin-form-title').textContent = '➕ إضافة قطعة جديدة للمتجر';
             document.getElementById('edit-prod-id').value = '';
             document.getElementById('prod-name').value = '';
+            populateAdminCategorySelect();
             document.getElementById('prod-price').value = '';
             document.getElementById('prod-colors').value = '';
             document.getElementById('prod-sizes').value = '';
@@ -1168,7 +1410,7 @@ ${itemsText}
                 const img = new Image();
                 img.onload = function() {
                     try {
-                        const maxDimension = 900;
+                        const maxDimension = 800;
                         let width = img.width;
                         let height = img.height;
 
@@ -1216,7 +1458,9 @@ ${itemsText}
         function saveProductFromAdmin() {
             const editId = document.getElementById('edit-prod-id').value;
             const name = document.getElementById('prod-name').value.trim();
-            const category = document.getElementById('prod-category').value;
+            const categorySelect = document.getElementById('prod-category').value;
+            const customCategoryInput = document.getElementById('prod-custom-category').value.trim();
+            const category = categorySelect === '__NEW_CATEGORY__' ? customCategoryInput : categorySelect.trim();
             const price = Number(document.getElementById('prod-price').value);
             const colorsRaw = document.getElementById('prod-colors').value.trim();
             const sizesRaw = document.getElementById('prod-sizes').value.trim();
@@ -1226,9 +1470,15 @@ ${itemsText}
             const image = isPreviewVisible ? (previewSrc || urlField) : urlField;
             const desc = document.getElementById('prod-desc').value.trim();
 
-            if (!name || !price || !colorsRaw || !sizesRaw) {
-                showToast('يرجى تعبئة الاسم والسعر والألوان والمقاسات', '⚠️');
+            if (!name || !category || !price || !colorsRaw || !sizesRaw) {
+                showToast('يرجى تعبئة الاسم، القسم، السعر، الألوان، والمقاسات', '⚠️');
                 return;
+            }
+
+            // حفظ القسم الجديد تلقائياً في قائمة الأقسام
+            if (!categories.includes(category)) {
+                categories.push(category);
+                persistCategories();
             }
 
             const colors = colorsRaw.split(/[،,]/).map(s => s.trim()).filter(Boolean);
@@ -1261,34 +1511,48 @@ ${itemsText}
                 showToast('تمت إضافة القطعة الجديدة للمتجر', '🎉');
             }
 
-            localStorage.setItem('asma_style_products_v1', JSON.stringify(products));
+            persistProducts();
             initSelectedOptions();
+            renderCategoryFilters();
             renderProducts();
+            renderAdminCategoriesList();
             renderAdminProductsList();
             resetAdminForm();
         }
 
         function deleteProductInAdmin(id) {
             products = products.filter(p => p.id !== id);
-            localStorage.setItem('asma_style_products_v1', JSON.stringify(products));
+            persistProducts();
+            renderCategoryFilters();
             renderProducts();
+            renderAdminCategoriesList();
             renderAdminProductsList();
             showToast('تم حذف القطعة', '🗑️');
         }
 
         function resetDefaultProducts() {
             products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-            localStorage.setItem('asma_style_products_v1', JSON.stringify(products));
+            categories = [...DEFAULT_CATEGORIES];
+            persistProducts();
+            persistCategories();
             initSelectedOptions();
+            populateAdminCategorySelect();
+            renderCategoryFilters();
             renderProducts();
+            renderAdminCategoriesList();
             renderAdminProductsList();
-            showToast('تمت استعادة المنتجات الافتراضية', '🔄');
+            showToast('تمت استعادة المنتجات والأقسام الافتراضية', '🔄');
         }
 
-        // تصدير ملف HTML محدث يتضمن التعديلات الجديدة لرفعه للزبائن
+        // تصدير ملف HTML محدث يتضمن التعديلات الجديدة والأقسام المخصصة لرفعه للزبائن
         function exportUpdatedHTML() {
             let htmlContent = document.documentElement.outerHTML;
             const serializedProducts = JSON.stringify(products, null, 4);
+            const serializedCategories = JSON.stringify(getAllUniqueCategories(), null, 4);
+            htmlContent = htmlContent.replace(
+                /const DEFAULT_CATEGORIES = \[[\s\S]*?\];/,
+                `const DEFAULT_CATEGORIES = ${serializedCategories};`
+            );
             htmlContent = htmlContent.replace(
                 /const DEFAULT_PRODUCTS = \[[\s\S]*?\];/,
                 `const DEFAULT_PRODUCTS = ${serializedProducts};`
@@ -1297,12 +1561,12 @@ ${itemsText}
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'asma_style_store_updated.html';
+            a.download = 'index.html';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('تم تحميل الملف المحدث وجاهز للنشر!', '⬇️');
+            showToast('تم تحميل الملف المحدث باسم index.html وجاهز للنشر!', '⬇️');
         }
     </script>
 </body>
