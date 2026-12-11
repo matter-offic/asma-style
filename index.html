@@ -476,8 +476,8 @@
                     <!-- مربعات الصور الذكية حسب كل لون -->
                     <div id="admin-color-images-section" class="hidden bg-white border border-rosebrand-200 rounded-2xl p-3.5 space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <label class="text-xs font-extrabold text-rosebrand-700">🎨 صور مخصصة لكل لون (يتعرف تلقائياً على اللون المكتوب)</label>
-                            <span class="text-[11px] text-stone-400">اضغطي أو اسحبي الصورة داخل مربع اللون</span>
+                            <label class="text-xs font-extrabold text-rosebrand-700">🎨 صور ومقاسات مخصصة لكل لون (يتعرف تلقائياً على اللون المكتوب)</label>
+                            <span class="text-[11px] text-stone-400">حددي صورة ومقاسات كل لون على حدة</span>
                         </div>
                         <div id="admin-color-images-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
                     </div>
@@ -761,6 +761,7 @@
         let activeCategory = 'all';
         let selectedOptions = {};
         let adminDraftColorImages = {};
+        let adminDraftColorSizes = {};
 
         // متغيرات العدسة التفاعلية
         let zoomState = {
@@ -847,7 +848,8 @@
                     if (Array.isArray(parsed) && parsed.length > 0) {
                         return parsed.map(item => ({
                             ...item,
-                            colorImages: item.colorImages && typeof item.colorImages === 'object' ? item.colorImages : {}
+                            colorImages: item.colorImages && typeof item.colorImages === 'object' ? item.colorImages : {},
+                            colorSizes: item.colorSizes && typeof item.colorSizes === 'object' ? item.colorSizes : {}
                         }));
                     }
                 }
@@ -975,6 +977,30 @@
             return buildGarmentDataURI(product, chosenColor);
         }
 
+        function getEffectiveProductSizes(product, chosenColor) {
+            if (product.colorSizes && chosenColor && Array.isArray(product.colorSizes[chosenColor]) && product.colorSizes[chosenColor].length > 0) {
+                return product.colorSizes[chosenColor];
+            }
+            if (Array.isArray(product.sizes) && product.sizes.length > 0) {
+                const rawTokens = product.sizes.map(s => String(s).trim()).filter(Boolean);
+                const allColors = (product.colors || []).map(c => c.trim());
+                if (allColors.length > 1 && chosenColor) {
+                    const matchedHeaderIndex = rawTokens.findIndex(tok => tok === chosenColor || tok.replace(/^ال/, '') === chosenColor.replace(/^ال/, ''));
+                    if (matchedHeaderIndex !== -1) {
+                        const extracted = [];
+                        for (let i = matchedHeaderIndex + 1; i < rawTokens.length; i++) {
+                            const isAnotherColor = allColors.some(c => c === rawTokens[i] || c.replace(/^ال/, '') === rawTokens[i].replace(/^ال/, ''));
+                            if (isAnotherColor) break;
+                            extracted.push(rawTokens[i]);
+                        }
+                        if (extracted.length > 0) return extracted;
+                    }
+                }
+                return rawTokens;
+            }
+            return ['ون سايز'];
+        }
+
         function renderProducts() {
             const grid = document.getElementById('products-grid');
             const emptyState = document.getElementById('empty-state');
@@ -999,12 +1025,18 @@
             emptyState.classList.add('hidden');
             grid.innerHTML = filtered.map(p => {
                 if (!selectedOptions[p.id]) {
+                    const initialColor = (p.colors && p.colors[0]) || 'قياسي';
+                    const initialSizes = getEffectiveProductSizes(p, initialColor);
                     selectedOptions[p.id] = {
-                        color: (p.colors && p.colors[0]) || 'قياسي',
-                        size: (p.sizes && p.sizes[0]) || 'ون سايز'
+                        color: initialColor,
+                        size: initialSizes[0] || 'ون سايز'
                     };
                 }
                 const activeColor = selectedOptions[p.id].color;
+                const availableSizesForColor = getEffectiveProductSizes(p, activeColor);
+                if (!availableSizesForColor.includes(selectedOptions[p.id].size)) {
+                    selectedOptions[p.id].size = availableSizesForColor[0] || 'ون سايز';
+                }
                 const activeSize = selectedOptions[p.id].size;
                 const imgSrc = getEffectiveProductImage(p, activeColor);
                 const fallbackSrc = buildGarmentDataURI(p, activeColor);
@@ -1023,7 +1055,7 @@
                     `;
                 }).join('');
 
-                const sizesHTML = (p.sizes || []).map(s => {
+                const sizesHTML = availableSizesForColor.map(s => {
                     const isSelected = s === activeSize;
                     const safeS = s.replace(/'/g, "\\'");
                     return `
@@ -1067,7 +1099,7 @@
                                 <div class="flex flex-wrap gap-1.5">${colorsHTML}</div>
                             </div>
                             <div>
-                                <span class="text-[11px] font-bold text-stone-500 block mb-1.5">اختاري المقاس:</span>
+                                <span class="text-[11px] font-bold text-stone-500 block mb-1.5">اختاري المقاس المتوفر للون (<strong class="text-rosebrand-600">${activeColor}</strong>):</span>
                                 <div class="flex flex-wrap gap-1.5">${sizesHTML}</div>
                             </div>
                         </div>
@@ -1083,6 +1115,15 @@
         function selectProductOption(productId, type, value) {
             if (!selectedOptions[productId]) selectedOptions[productId] = {};
             selectedOptions[productId][type] = value;
+            if (type === 'color') {
+                const product = products.find(p => p.id === productId);
+                if (product) {
+                    const colorSizes = getEffectiveProductSizes(product, value);
+                    if (!colorSizes.includes(selectedOptions[productId].size)) {
+                        selectedOptions[productId].size = colorSizes[0] || 'ون سايز';
+                    }
+                }
+            }
             renderProducts();
         }
 
@@ -1273,9 +1314,10 @@
             const product = products.find(p => p.id === productId);
             if (!product) return;
 
+            const defaultColor = (product.colors && product.colors[0]) || 'قياسي';
             const opt = selectedOptions[productId] || {
-                color: (product.colors && product.colors[0]) || 'قياسي',
-                size: (product.sizes && product.sizes[0]) || 'ون سايز'
+                color: defaultColor,
+                size: getEffectiveProductSizes(product, defaultColor)[0] || 'ون سايز'
             };
 
             const existingIndex = cart.findIndex(
@@ -1640,6 +1682,7 @@
             section.classList.remove('hidden');
             grid.innerHTML = colorsList.map((colorName, idx) => {
                 const existingSrc = adminDraftColorImages[colorName] || '';
+                const existingSizes = adminDraftColorSizes[colorName] || '';
                 const swatchHex = getSmartColorHex(colorName);
                 const safeC = colorName.replace(/'/g, "\\'");
                 const urlVal = existingSrc && !existingSrc.startsWith('data:image') ? existingSrc : '';
@@ -1679,9 +1722,21 @@
                                 <input type="text" value="${urlVal}" oninput="handleColorImageUrl(this.value, '${safeC}')" placeholder="أو رابط صورة ${colorName}..." class="w-full bg-white border border-rosebrand-200 rounded-lg px-2 py-1 text-[11px] outline-none">
                             </div>
                         </div>
+                        <div class="pt-1 border-t border-rosebrand-100/80">
+                            <input type="text" value="${existingSizes}" oninput="handleColorSizesInput(this.value, '${safeC}')" placeholder="مقاسات ${colorName} فقط (مثلاً: 48، 50، 52)..." class="w-full bg-rosebrand-50/40 border border-rosebrand-200 rounded-lg px-2.5 py-1 text-[11px] font-bold text-stone-700 outline-none focus:border-rosebrand-500">
+                        </div>
                     </div>
                 `;
             }).join('');
+        }
+
+        function handleColorSizesInput(val, colorName) {
+            const trimmed = (val || '').trim();
+            if (trimmed) {
+                adminDraftColorSizes[colorName] = trimmed;
+            } else {
+                delete adminDraftColorSizes[colorName];
+            }
         }
 
         function compressImageFile(file, callback) {
@@ -1824,6 +1879,7 @@
             document.getElementById('prod-sizes').value = '';
             document.getElementById('prod-desc').value = '';
             adminDraftColorImages = {};
+            adminDraftColorSizes = {};
             renderAdminColorImagePickers();
             clearProductImage();
         }
@@ -1846,6 +1902,14 @@
             setAdminImagePreview(p.image || '');
 
             adminDraftColorImages = JSON.parse(JSON.stringify(p.colorImages || {}));
+            adminDraftColorSizes = {};
+            if (p.colorSizes && typeof p.colorSizes === 'object') {
+                Object.keys(p.colorSizes).forEach(c => {
+                    if (Array.isArray(p.colorSizes[c])) {
+                        adminDraftColorSizes[c] = p.colorSizes[c].join('، ');
+                    }
+                });
+            }
             renderAdminColorImagePickers();
         }
 
@@ -1858,9 +1922,27 @@
             }
             const price = Number(document.getElementById('prod-price').value);
             const colors = parseColorsInput(document.getElementById('prod-colors').value);
-            const sizes = parseColorsInput(document.getElementById('prod-sizes').value);
+            let sizes = parseColorsInput(document.getElementById('prod-sizes').value);
             const image = (document.getElementById('prod-image').value || '').trim();
             const description = (document.getElementById('prod-desc').value || '').trim();
+
+            const cleanedColorImages = {};
+            const cleanedColorSizes = {};
+            colors.forEach(c => {
+                if (adminDraftColorImages[c]) {
+                    cleanedColorImages[c] = adminDraftColorImages[c];
+                }
+                if (adminDraftColorSizes[c]) {
+                    const parsedSizes = parseColorsInput(adminDraftColorSizes[c]);
+                    if (parsedSizes.length > 0) {
+                        cleanedColorSizes[c] = parsedSizes;
+                    }
+                }
+            });
+
+            if (sizes.length === 0 && Object.keys(cleanedColorSizes).length > 0) {
+                sizes = Array.from(new Set(Object.values(cleanedColorSizes).flat()));
+            }
 
             if (!name || !category || !price || colors.length === 0 || sizes.length === 0) {
                 showToast('يرجى تعبئة الاسم والقسم والسعر والألوان والمقاسات', '⚠️');
@@ -1871,13 +1953,6 @@
                 categories.push(category);
                 saveCategoriesToStorage();
             }
-
-            const cleanedColorImages = {};
-            colors.forEach(c => {
-                if (adminDraftColorImages[c]) {
-                    cleanedColorImages[c] = adminDraftColorImages[c];
-                }
-            });
 
             const firstColorHex = getSmartColorHex(colors[0]);
 
@@ -1893,6 +1968,7 @@
                         sizes,
                         image,
                         colorImages: cleanedColorImages,
+                        colorSizes: cleanedColorSizes,
                         description,
                         themeColor: firstColorHex
                     };
@@ -1908,6 +1984,7 @@
                     sizes,
                     image,
                     colorImages: cleanedColorImages,
+                    colorSizes: cleanedColorSizes,
                     description,
                     themeColor: firstColorHex
                 });
