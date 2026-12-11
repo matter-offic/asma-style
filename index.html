@@ -134,25 +134,19 @@
     <!-- بانر الترحيب -->
     <section class="relative overflow-hidden gold-shimmer border-b border-rosebrand-100">
         <div class="brand-pattern absolute inset-0 opacity-45 pointer-events-none"></div>
-        <div class="max-w-6xl mx-auto px-4 py-9 sm:py-12 relative z-10 text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-rosebrand-200 text-rosebrand-600 text-xs font-bold mb-3 shadow-xs">
-                <span>✨ أرقى الأزياء النسائية العصرية • أناقة تليق بكِ</span>
+        <div class="max-w-5xl mx-auto px-4 py-10 sm:py-14 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-rosebrand-200 text-rosebrand-600 text-xs sm:text-sm font-extrabold mb-4 shadow-xs">
+                <span>✨ أهلاً وسهلاً بكم في متجر أسماء ستايل ✨</span>
             </div>
             <h2 class="font-serif text-4xl sm:text-5xl font-bold text-rosebrand-600 mb-2 drop-shadow-2xs">أسماء ستايل</h2>
-            <p class="text-xs sm:text-sm tracking-[0.3em] text-rosebrand-400 font-extrabold uppercase mb-3">ASMA STYLE • BOUTIQUE</p>
-            <p class="max-w-xl mx-auto text-stone-600 text-sm sm:text-base leading-relaxed mb-5">
-                اختاري قطعتكِ المفضلة واللون والمقاس المناسب، ثم أكملي الطلب عبر التحويل البنكي وأرسلي <strong>صورة القطعة + صورة إشعار الدفع</strong> مباشرة على واتساب.
+            <p class="text-xs sm:text-sm tracking-[0.3em] text-rosebrand-400 font-extrabold uppercase mb-4">ASMA STYLE • BOUTIQUE</p>
+            <p class="max-w-2xl mx-auto text-stone-700 text-sm sm:text-base font-medium leading-relaxed mb-6">
+                سعداء بزيارتكم ونتشرف بخدمتكم دائماً! اكتشفي أرقى تشكيلة من الأزياء النسائية العصرية التي تجمع بين الفخامة، الدفء، وجودة الخامات المختارة بعناية لتمنحكِ إطلالة استثنائية تليق بذوقكِ الرفيع.
             </p>
-            <!-- شريط أسعار التوصيل الواضح -->
-            <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-white/95 backdrop-blur-xs border border-rosebrand-200 px-4 py-2.5 rounded-2xl shadow-sm text-xs sm:text-sm font-bold text-stone-700">
-                <span class="text-rosebrand-600 flex items-center gap-1">🚚 التوصيل:</span>
-                <span class="bg-rosebrand-50 text-rosebrand-700 px-2.5 py-0.5 rounded-lg border border-rosebrand-100">داخل غزة 15 ₪</span>
-                <span class="text-rosebrand-300">|</span>
-                <span class="bg-rosebrand-50 text-rosebrand-700 px-2.5 py-0.5 rounded-lg border border-rosebrand-100">الوسطى 20 ₪</span>
-                <span class="text-rosebrand-300">|</span>
-                <span class="bg-rosebrand-50 text-rosebrand-700 px-2.5 py-0.5 rounded-lg border border-rosebrand-100">خانيونس 20 ₪</span>
-                <span class="text-rosebrand-300">|</span>
-                <span class="bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-lg border border-emerald-200">بدون توصيل 0 ₪</span>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs font-bold">
+                <span class="bg-white/95 border border-rosebrand-200 text-rosebrand-700 px-3.5 py-2 rounded-2xl shadow-2xs">💎 خامات فاخرة ومختارة بعناية</span>
+                <span class="bg-white/95 border border-rosebrand-200 text-rosebrand-700 px-3.5 py-2 rounded-2xl shadow-2xs">🎨 تشكيلة ألوان ومقاسات متنوعة</span>
+                <span class="bg-white/95 border border-rosebrand-200 text-rosebrand-700 px-3.5 py-2 rounded-2xl shadow-2xs">⚡ طلب سريع وتأكيد فوري عبر واتساب</span>
             </div>
         </div>
     </section>
@@ -777,7 +771,10 @@
             translateY: 0,
             isDragging: false,
             startX: 0,
-            startY: 0
+            startY: 0,
+            isPinching: false,
+            initialPinchDistance: 0,
+            initialPinchScale: 1
         };
 
         // متغيرات الدخول السري للوحة الإدارة
@@ -1183,6 +1180,12 @@
             const stage = document.getElementById('zoom-stage');
             if (!stage) return;
 
+            function getTouchDistance(t1, t2) {
+                const dx = t1.clientX - t2.clientX;
+                const dy = t1.clientY - t2.clientY;
+                return Math.hypot(dx, dy);
+            }
+
             stage.addEventListener('wheel', (e) => {
                 e.preventDefault();
                 adjustZoom(e.deltaY < 0 ? 0.35 : -0.35);
@@ -1216,7 +1219,12 @@
             });
 
             stage.addEventListener('touchstart', (e) => {
-                if (e.touches.length === 1) {
+                if (e.touches.length === 2) {
+                    zoomState.isDragging = false;
+                    zoomState.isPinching = true;
+                    zoomState.initialPinchDistance = getTouchDistance(e.touches[0], e.touches[1]);
+                    zoomState.initialPinchScale = zoomState.scale;
+                } else if (e.touches.length === 1 && !zoomState.isPinching) {
                     zoomState.isDragging = true;
                     zoomState.startX = e.touches[0].clientX - zoomState.translateX;
                     zoomState.startY = e.touches[0].clientY - zoomState.translateY;
@@ -1224,15 +1232,37 @@
             }, { passive: true });
 
             stage.addEventListener('touchmove', (e) => {
-                if (!zoomState.isDragging || e.touches.length !== 1) return;
-                e.preventDefault();
-                zoomState.translateX = e.touches[0].clientX - zoomState.startX;
-                zoomState.translateY = e.touches[0].clientY - zoomState.startY;
-                applyZoomTransform();
+                if (e.touches.length === 2 && zoomState.isPinching) {
+                    e.preventDefault();
+                    const currentDist = getTouchDistance(e.touches[0], e.touches[1]);
+                    if (zoomState.initialPinchDistance > 0) {
+                        const ratio = currentDist / zoomState.initialPinchDistance;
+                        zoomState.scale = Math.min(4, Math.max(1, Number((zoomState.initialPinchScale * ratio).toFixed(2))));
+                        if (zoomState.scale === 1) {
+                            zoomState.translateX = 0;
+                            zoomState.translateY = 0;
+                        }
+                        applyZoomTransform();
+                    }
+                } else if (zoomState.isDragging && e.touches.length === 1 && !zoomState.isPinching) {
+                    e.preventDefault();
+                    zoomState.translateX = e.touches[0].clientX - zoomState.startX;
+                    zoomState.translateY = e.touches[0].clientY - zoomState.startY;
+                    applyZoomTransform();
+                }
             }, { passive: false });
 
-            stage.addEventListener('touchend', () => {
-                zoomState.isDragging = false;
+            stage.addEventListener('touchend', (e) => {
+                if (e.touches.length < 2) {
+                    zoomState.isPinching = false;
+                }
+                if (e.touches.length === 1) {
+                    zoomState.isDragging = true;
+                    zoomState.startX = e.touches[0].clientX - zoomState.translateX;
+                    zoomState.startY = e.touches[0].clientY - zoomState.translateY;
+                } else if (e.touches.length === 0) {
+                    zoomState.isDragging = false;
+                }
             });
         })();
 
